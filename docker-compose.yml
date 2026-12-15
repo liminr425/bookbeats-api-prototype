@@ -1,0 +1,22 @@
+
+services:
+  db:
+    image: postgres:15
+    container_name: bookbeats-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bookbeats
+      POSTGRES_USER: leyla_liaman
+      POSTGRES_PASSWORD: bookbeats123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leyla_liaman -d bookbeats"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
