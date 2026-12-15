@@ -12,12 +12,14 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-if not DATABASE_URL:
-    raise RuntimeError("DATABASE_URL is missing from .env")
+ALEMBIC_DATABASE_URL = os.getenv("ALEMBIC_DATABASE_URL", DATABASE_URL)
+
+if not ALEMBIC_DATABASE_URL:
+    raise RuntimeError("Database URL is missing from .env")
 
 config.set_main_option(
     "sqlalchemy.url",
-    DATABASE_URL.replace("%", "%%")
+    ALEMBIC_DATABASE_URL.replace("%", "%%")
 )
 
 target_metadata = Base.metadata
