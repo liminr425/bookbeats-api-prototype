@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+body { margin: 0; background: #000; color: #f4f2ff; font-family: "Figtree", sans-serif; }
+.app { min-height: 100vh; isolation: isolate; }
+.stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+
+/* Top bar */
+.nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; backdrop-filter: blur(10px); background: rgb(0 0 0 / .4); }
+.logo, h1, h2 { font-family: "Fraunces", serif; }
+.logo { font-size: 22px; }
+.nav button { margin-left: 8px; padding: 6px 14px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; }
+.nav button.on, .nav button:hover { border-color: #ffffff55; }
+
+/* Layout */
+main { max-width: 860px; margin: 0 auto; padding: 0 20px 80px; }
+.hero { min-height: 90vh; padding-top: 6vh; text-align: center; }
+.hero h1 { font-size: clamp(36px, 7vw, 72px); font-weight: 600; line-height: 1.05; text-transform: uppercase; margin: 0; }
+.hero p, .muted, small { opacity: .7; }
+.page { padding-top: 40px; }
+.page h1 { font-size: 44px; margin: 0 0 20px; }
+
+/* Spinning record */
+.deck { width: min(70vw, 320px); aspect-ratio: 1; margin: 40px auto 20px; }
+.vinyl { height: 100%; display: grid; place-items: center; border-radius: 50%; animation: spin 8s linear infinite;
+  background: repeating-radial-gradient(circle, #0b0a14 0 2px, #26243a 3px 4px);
+  box-shadow: 0 40px 80px #000, 0 0 90px color-mix(in srgb, var(--mood, #6d5bd0) 55%, transparent); }
+.vinyl span { display: grid; place-items: center; width: 42%; aspect-ratio: 1; padding: 8px; border-radius: 50%; background: var(--mood, #6d5bd0); font-family: "Fraunces", serif; font-size: 14px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Glass panels and forms */
+.panel { margin-top: 24px; padding: 24px; border-radius: 20px; border: 1px solid #ffffff24; background: rgb(20 20 22 / .65); backdrop-filter: blur(12px); }
+.panel h2 { margin: 0 0 12px; font-size: 28px; }
+.narrow { max-width: 380px; margin-inline: auto; display: grid; gap: 12px; }
+input, textarea { width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 10px; border: 1px solid #ffffff33; background: #0d0d12; color: inherit; font: inherit; }
+.row { display: flex; gap: 10px; }
+.field { display: block; margin-top: 16px; font-size: 14px; }
+.field textarea { margin-top: 6px; }
+.btn { padding: 11px 20px; border-radius: 999px; border: 0; background: #f4f2ff; color: #0b0a14; font-weight: 600; cursor: pointer; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.wide { width: 100%; margin-top: 20px; }
+.link { background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; }
+
+/* Book results */
+.books { display: flex; gap: 12px; overflow-x: auto; padding: 14px 0 4px; }
+.book { flex: 0 0 90px; background: none; border: 2px solid transparent; border-radius: 8px; padding: 4px; color: inherit; cursor: pointer; }
+.book.on { border-color: var(--mood, #fff); }
+.book img, .noimg { display: block; width: 100%; height: 120px; object-fit: cover; border-radius: 4px; background: #222; }
+
+/* Songs */
+.songs { list-style: none; margin: 16px 0; padding: 0; }
+.song { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #ffffff1f; }
+.song .grow { flex: 1; display: grid; }
+.song .num { width: 20px; opacity: .5; }
+.song a { text-decoration: underline; }
+.song button { background: none; border: 0; color: inherit; cursor: pointer; opacity: .7; }
+
+/* Library and admin cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+.card { display: grid; gap: 6px; text-align: left; padding: 22px 16px; border-radius: 16px; border: 1px solid #ffffff24; background: rgb(22 22 24 / .7); color: inherit; cursor: pointer; box-shadow: inset 0 -3px 0 var(--tile, #ffffff40); }
+.card b { font-family: "Fraunces", serif; font-size: 22px; }
+
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); padding: 12px 20px; border-radius: 12px; background: #f4f2ff; color: #0b0a14; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .vinyl { animation: none; } }
