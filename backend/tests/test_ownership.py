@@ -1,63 +1,123 @@
 import pytest
-from fastapi.testclient import TestClient
 
-from app import data
-from app.main import app
-
-client = TestClient(app)
-A = {"Authorization": "Bearer user-a-token"}
-B = {"Authorization": "Bearer user-b-token"}
-ADMIN = {"Authorization": "Bearer admin-token"}
-
-VALID = {"title": "Dune Focus", "bookTitle": "Dune", "mood": "mysterious", "intensity": 55,
-         "songs": [{"title": "Time", "artist": "Hans Zimmer"}]}
-
-
-@pytest.fixture(autouse=True)
-def fresh_data():
-    data.reset()
-
+VALID = {
+    "title": "Dune Focus",
+    "bookTitle": "Dune",
+    "bookAuthor": "Frank Herbert",
+    "mood": "mysterious",
+    "intensity": 55,
+    "songs": [
+        {"title": "Time", "artist": "Hans Zimmer"}
+    ],
+}
 
 def err(r, status, code):
     assert r.status_code == status, r.text
     body = r.json()
-    assert body["success"] is False and body["error"]["code"] == code
+    assert body["success"] is False
+    assert body["error"]["code"] == code
     return body["error"]
 
+def test_list_only_own(client, user_headers):
+    response = client.get(
+        "/api/v1/playlists",
+        headers=user_headers,
+    )
 
-def test_list_only_own():
-    r = client.get("/api/v1/playlists", headers=A)
-    assert r.status_code == 200
-    body = r.json()
+    assert response.status_code == 200
+
+    body = response.json()
+
     assert {p["ownerId"] for p in body["data"]} == {"user-a"}
     assert body["meta"]["total"] == 2
 
+def test_admin_sees_all(client, admin_headers):
+    response = client.get(
+        "/api/v1/playlists",
+        headers=admin_headers,
+    )
 
-def test_admin_sees_all():
-    assert client.get("/api/v1/playlists", headers=ADMIN).json()["meta"]["total"] == 5
+    assert response.status_code == 200
+    assert response.json()["meta"]["total"] == 5
 
+def test_get_own_ok_and_admin_ok(client, user_headers, admin_headers):
+    own = client.get(
+        "/api/v1/playlists/pl_101",
+        headers=user_headers,
+    )
 
-def test_get_own_ok_and_admin_ok():
-    assert client.get("/api/v1/playlists/pl_101", headers=A).status_code == 200
-    assert client.get("/api/v1/playlists/pl_101", headers=ADMIN).status_code == 200
+    admin = client.get(
+        "/api/v1/playlists/pl_101",
+        headers=admin_headers,
+    )
 
+    assert own.status_code == 200
+    assert admin.status_code == 200
 
 @pytest.mark.parametrize("method", ["get", "put", "delete"])
-def test_cross_user_access_is_404(method):
+def test_cross_user_access_is_404(
+    client,
+    user_headers,
+    other_user_headers,
+    method,
+):
     kwargs = {"json": VALID} if method == "put" else {}
-    err(getattr(client, method)("/api/v1/playlists/pl_103", headers=A, **kwargs), 404, "NOT_FOUND")
-    err(getattr(client, method)("/api/v1/playlists/pl_101", headers=B, **kwargs), 404, "NOT_FOUND")
 
+    response_a = getattr(client, method)(
+        "/api/v1/playlists/pl_103",
+        headers=user_headers,
+        **kwargs,
+    )
 
-def test_admin_can_update_and_delete_any_playlist():
-    assert client.put("/api/v1/playlists/pl_103", headers=ADMIN, json=VALID).status_code == 200
-    assert client.delete("/api/v1/playlists/pl_104", headers=ADMIN).status_code == 200
+    response_b = getattr(client, method)(
+        "/api/v1/playlists/pl_101",
+        headers=other_user_headers,
+        **kwargs,
+    )
 
+    err(response_a, 404, "NOT_FOUND")
+    err(response_b, 404, "NOT_FOUND")
 
-def test_nonexistent_id_404():
-    err(client.get("/api/v1/playlists/pl_999", headers=A), 404, "NOT_FOUND")
+def test_admin_can_update_and_delete_any_playlist(client, admin_headers):
+    update = client.put(
+        "/api/v1/playlists/pl_103",
+        headers=admin_headers,
+        json=VALID,
+    )
 
+    assert update.status_code == 200
 
-def test_owner_filter_forbidden_for_user_but_ok_for_admin():
-    err(client.get("/api/v1/playlists?ownerId=user-b", headers=A), 403, "FORBIDDEN")
-    assert client.get("/api/v1/playlists?ownerId=user-b", headers=ADMIN).json()["meta"]["total"] == 2
+    delete = client.delete(
+        "/api/v1/playlists/pl_104",
+        headers=admin_headers,
+    )
+
+    assert delete.status_code == 200
+
+def test_nonexistent_id_404(client, user_headers):
+    response = client.get(
+        "/api/v1/playlists/pl_999",
+        headers=user_headers,
+    )
+
+    err(response, 404, "NOT_FOUND")
+
+def test_owner_filter_forbidden_for_user_but_ok_for_admin(
+    client,
+    user_headers,
+    admin_headers,
+):
+    forbidden = client.get(
+        "/api/v1/playlists?ownerId=user-b",
+        headers=user_headers,
+    )
+
+    err(forbidden, 403, "FORBIDDEN")
+
+    admin_response = client.get(
+        "/api/v1/playlists?ownerId=user-b",
+        headers=admin_headers,
+    )
+
+    assert admin_response.status_code == 200
+    assert admin_response.json()["meta"]["total"] == 2

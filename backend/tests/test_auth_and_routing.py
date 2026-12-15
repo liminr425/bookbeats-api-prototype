@@ -1,74 +1,101 @@
-import pytest
-from fastapi.testclient import TestClient
-
-from app import data
-from app.main import app
-
-client = TestClient(app)
-A = {"Authorization": "Bearer user-a-token"}
-ADMIN = {"Authorization": "Bearer admin-token"}
-
-
-@pytest.fixture(autouse=True)
-def fresh_data():
-    data.reset()
-
-
 def err(r, status, code):
     assert r.status_code == status, r.text
     body = r.json()
-    assert body["success"] is False and body["error"]["code"] == code
+    assert body["success"] is False
+    assert body["error"]["code"] == code
     return body["error"]
 
-
-# ---- authentication ----
-def test_missing_token_401():
+def test_missing_token_401(client):
     err(client.get("/api/v1/playlists"), 401, "UNAUTHORIZED")
 
+def test_invalid_token_401(client):
+    err(
+        client.get(
+            "/api/v1/playlists",
+            headers={"Authorization": "Bearer nope"},
+        ),
+        401,
+        "UNAUTHORIZED",
+    )
 
-def test_invalid_token_401():
-    err(client.get("/api/v1/playlists", headers={"Authorization": "Bearer nope"}), 401, "UNAUTHORIZED")
+def test_wrong_scheme_401(client):
+    err(
+        client.get(
+            "/api/v1/playlists",
+            headers={"Authorization": "Basic user-a-token"},
+        ),
+        401,
+        "UNAUTHORIZED",
+    )
 
+def test_auth_is_checked_before_validation(client):
+    err(
+        client.post("/api/v1/playlists", json={}),
+        401,
+        "UNAUTHORIZED",
+    )
 
-def test_wrong_scheme_401():
-    err(client.get("/api/v1/playlists", headers={"Authorization": "Basic user-a-token"}), 401, "UNAUTHORIZED")
+def test_list_meta(client, user_headers):
+    response = client.get(
+        "/api/v1/playlists",
+        headers=user_headers,
+    )
 
+    assert response.json()["meta"] == {
+        "total": 2,
+        "page": 1,
+        "perPage": 10,
+    }
 
-def test_auth_is_checked_before_validation():
-    err(client.post("/api/v1/playlists", json={}), 401, "UNAUTHORIZED")
+def test_pagination(client, admin_headers):
+    response = client.get(
+        "/api/v1/playlists?page=2&perPage=2",
+        headers=admin_headers,
+    ).json()
 
+    assert len(response["data"]) == 2
+    assert response["meta"] == {
+        "total": 5,
+        "page": 2,
+        "perPage": 2,
+    }
 
-# ---- list: meta, pagination, filters ----
-def test_list_meta():
-    assert client.get("/api/v1/playlists", headers=A).json()["meta"] == {"total": 2, "page": 1, "perPage": 10}
+def test_filter_by_mood_and_search(client, admin_headers):
+    mood_response = client.get(
+        "/api/v1/playlists?mood=tense",
+        headers=admin_headers,
+    ).json()
 
+    search_response = client.get(
+        "/api/v1/playlists?q=dune",
+        headers=admin_headers,
+    ).json()
 
-def test_pagination():
-    r = client.get("/api/v1/playlists?page=2&perPage=2", headers=ADMIN).json()
-    assert len(r["data"]) == 2 and r["meta"] == {"total": 5, "page": 2, "perPage": 2}
+    assert mood_response["meta"]["total"] == 1
+    assert search_response["meta"]["total"] == 1
 
+def test_405_keeps_allow_header(client, user_headers):
+    response = client.patch(
+        "/api/v1/playlists/pl_101",
+        headers=user_headers,
+        json={},
+    )
 
-def test_filter_by_mood_and_search():
-    assert client.get("/api/v1/playlists?mood=tense", headers=ADMIN).json()["meta"]["total"] == 1
-    assert client.get("/api/v1/playlists?q=dune", headers=ADMIN).json()["meta"]["total"] == 1
+    err(response, 405, "METHOD_NOT_ALLOWED")
+    assert "allow" in response.headers
 
+def test_unknown_route_404(client):
+    err(
+        client.get("/api/v1/nothing"),
+        404,
+        "NOT_FOUND",
+    )
 
-# ---- routing errors ----
-def test_405_keeps_allow_header():
-    r = client.patch("/api/v1/playlists/pl_101", headers=A, json={})
-    err(r, 405, "METHOD_NOT_ALLOWED")
-    assert "allow" in r.headers
+def test_greeting_is_html_with_project_info(client):
+    response = client.get("/api/v1/greeting")
 
-
-def test_unknown_route_404():
-    err(client.get("/api/v1/nothing"), 404, "NOT_FOUND")
-
-
-# ---- greeting and health ----
-def test_greeting_is_html_with_project_info():
-    r = client.get("/api/v1/greeting")
-    assert r.status_code == 200
-    assert r.headers["content-type"] == "text/html; charset=utf-8"
-    assert "Welcome to BookBeats" in r.text and "/api/v1/playlists/{id}" in r.text and "viewport" in r.text
-
-
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "text/html; charset=utf-8"
+    assert "Welcome to BookBeats" in response.text
+    assert "/api/v1/playlists/{id}" in response.text
+    assert "viewport" in response.text

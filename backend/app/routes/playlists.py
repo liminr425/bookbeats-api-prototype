@@ -1,49 +1,68 @@
 from typing import Optional
 from uuid import uuid4
+import logging
 
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy import func, or_
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from ..auth import current_user
 from ..database import get_db
 from ..errors import ApiError, ok
-from ..models import Playlist, User
+from ..models import Book, Playlist, PlaylistSong, Song
 from ..schemas import Mood, PlaylistInput, GeneratePlaylistInput
 from ..services.gemini import generate_soundtrack
 
+logger = logging.getLogger(__name__)
+
 router = APIRouter(prefix="/api/v1/playlists", tags=["playlists"])
 
-def _serialize(playlist: Playlist) -> dict:
-    def format_date(value):
-        return value.isoformat().replace("+00:00", "Z")
+def _format_date(value):
+    return value.isoformat().replace("+00:00", "Z")
 
+def _serialize(playlist: Playlist) -> dict:
     return {
         "id": playlist.id,
         "title": playlist.title,
-        "bookTitle": playlist.bookTitle,
-        "bookAuthor": playlist.bookAuthor,
+        "bookTitle": playlist.book.title,
+        "bookAuthor": playlist.book.author,
         "mood": playlist.mood,
         "intensity": playlist.intensity,
-        "songs": playlist.songs,
-        "ownerId": playlist.ownerId,
-        "createdAt": format_date(playlist.createdAt),
-        "updatedAt": format_date(playlist.updatedAt),
+        "songs": [
+            {
+                "title": item.song.title,
+                "artist": item.song.artist,
+            }
+            for item in playlist.playlist_songs
+        ],
+        "ownerId": playlist.owner_id,
+        "createdAt": _format_date(playlist.created_at),
+        "updatedAt": _format_date(playlist.updated_at),
     }
 
 def _find_accessible(
-    db: Session, playlist_id: str, user: dict
+    db: Session,
+    playlist_id: str,
+    user: dict,
 ) -> Playlist:
-    playlist = db.query(Playlist).filter(
-        Playlist.id == playlist_id
-    ).first()
+    playlist = (
+        db.query(Playlist)
+        .options(
+            joinedload(Playlist.book),
+            joinedload(Playlist.playlist_songs).joinedload(
+                PlaylistSong.song
+            ),
+        )
+        .filter(Playlist.id == playlist_id)
+        .first()
+    )
 
     if (
         playlist is None
         or (
             user["role"] != "admin"
-            and playlist.ownerId != user["id"]
+            and playlist.owner_id != user["id"]
         )
     ):
         raise ApiError(404, "NOT_FOUND", "Playlist not found.")
@@ -57,7 +76,7 @@ def _check_title_free(
     exclude_id: Optional[str] = None,
 ) -> None:
     query = db.query(Playlist).filter(
-        Playlist.ownerId == owner_id,
+        Playlist.owner_id == owner_id,
         func.lower(Playlist.title) == title.lower(),
     )
 
@@ -70,6 +89,64 @@ def _check_title_free(
             "CONFLICT",
             f"A playlist titled '{title}' already exists for this user.",
         )
+
+def _get_or_create_book(
+    db: Session,
+    title: str,
+    author: Optional[str],
+) -> Book:
+    book_query = db.query(Book).filter(
+        func.lower(Book.title) == title.lower(),
+    )
+
+    if author is None:
+        book_query = book_query.filter(Book.author.is_(None))
+    else:
+        book_query = book_query.filter(
+            func.lower(Book.author) == author.lower()
+        )
+
+    book = book_query.first()
+
+    if book is None:
+        book = Book(title=title, author=author)
+        db.add(book)
+        db.flush()
+
+    return book
+
+def _replace_playlist_songs(
+    db: Session,
+    playlist: Playlist,
+    songs: list,
+) -> None:
+    playlist.playlist_songs.clear()
+    db.flush()
+
+    for position, song_data in enumerate(songs, start=1):
+        title = song_data["title"].strip()
+        artist = song_data["artist"].strip()
+
+        song = (
+            db.query(Song)
+            .filter(
+                func.lower(Song.title) == title.lower(),
+                func.lower(Song.artist) == artist.lower(),
+            )
+            .first()
+        )
+
+        if song is None:
+            song = Song(title=title, artist=artist)
+            db.add(song)
+            db.flush()
+
+        playlist_song = PlaylistSong(
+            song=song,
+            position=position,
+            reason=song_data.get("reason"),
+        )
+        playlist.playlist_songs.append(playlist_song)
 
 @router.get("")
 def list_playlists(
@@ -91,19 +168,22 @@ def list_playlists(
     query = db.query(Playlist)
 
     if user["role"] != "admin":
-        query = query.filter(Playlist.ownerId == user["id"])
+        query = query.filter(Playlist.owner_id == user["id"])
     elif ownerId is not None:
-        query = query.filter(Playlist.ownerId == ownerId)
+        query = query.filter(Playlist.owner_id == ownerId)
 
     if mood is not None:
         query = query.filter(Playlist.mood == mood)
 
     if q is not None:
         search = f"%{q}%"
-        query = query.filter(
-            or_(
-                Playlist.title.ilike(search),
-                Playlist.bookTitle.ilike(search),
+        query = (
+            query.join(Playlist.book)
+            .filter(
+                or_(
+                    Playlist.title.ilike(search),
+                    Book.title.ilike(search),
+                )
             )
         )
 
@@ -111,7 +191,16 @@ def list_playlists(
     start = (page - 1) * perPage
 
     items = (
-        query.order_by(Playlist.createdAt.desc())
+        query.options(
+            joinedload(Playlist.book),
+            joinedload(Playlist.playlist_songs).joinedload(
+                PlaylistSong.song
+            ),
+        )
+        .order_by(
+            Playlist.created_at.desc(),
+            Playlist.id.desc(),
+        )
         .offset(start)
         .limit(perPage)
         .all()
@@ -129,11 +218,8 @@ def generate_playlist(
     db: Session = Depends(get_db),
     user: dict = Depends(current_user),
 ):
-    _check_title_free(
-        db,
-        user["id"],
-        payload.title,
-    )
+    _check_title_free(db, user["id"], payload.title)
+
     try:
         generated = generate_soundtrack(
             book_title=payload.bookTitle,
@@ -141,37 +227,62 @@ def generate_playlist(
             mood=payload.mood,
             intensity=payload.intensity,
         )
-    except Exception:
+    except ValueError:
+        logger.exception("Gemini returned an invalid soundtrack response.")
+        raise ApiError(
+            502,
+            "AI_INVALID_RESPONSE",
+            "The AI service returned an invalid response.",
+        )
+    except RuntimeError:
+        logger.exception("Gemini configuration or runtime error.")
         raise ApiError(
             503,
             "AI_SERVICE_UNAVAILABLE",
-            "Soundtrack generation is temporarily unavailable. Please try again.",
+            "The AI service is currently unavailable.",
+        )
+    except Exception:
+        logger.exception("Unexpected error during soundtrack generation.")
+        raise ApiError(
+            503,
+            "AI_SERVICE_UNAVAILABLE",
+            "The AI service is currently unavailable.",
         )
 
-    songs = [
-        {
-            "title": song.title,
-            "artist": song.artist,
-        }
-        for song in generated.songs
-    ]
-
-    playlist = Playlist(
-        id=f"pl_{uuid4().hex[:16]}",
-        title=payload.title,
-        bookTitle=payload.bookTitle,
-        bookAuthor=payload.bookAuthor,
-        mood=payload.mood,
-        intensity=payload.intensity,
-        songs=songs,
-        ownerId=user["id"],
-    )
-
-    db.add(playlist)
-
     try:
+        book = _get_or_create_book(
+            db,
+            payload.bookTitle,
+            payload.bookAuthor,
+        )
+
+        playlist = Playlist(
+            id=f"pl_{uuid4().hex[:16]}",
+            title=payload.title,
+            book=book,
+            mood=payload.mood,
+            intensity=payload.intensity,
+            owner_id=user["id"],
+        )
+
+        db.add(playlist)
+        db.flush()
+
+        generated_songs = [
+            {
+                "title": song.title,
+                "artist": song.artist,
+                "reason": song.reason,
+            }
+            for song in generated.songs
+        ]
+
+        _replace_playlist_songs(db, playlist, generated_songs)
+
         db.commit()
-        db.refresh(playlist)
+
+        playlist = _find_accessible(db, playlist.id, user)
+
     except IntegrityError:
         db.rollback()
         raise ApiError(
@@ -179,6 +290,11 @@ def generate_playlist(
             "CONFLICT",
             "A playlist with this title already exists for this user.",
         )
+
+    except Exception:
+        db.rollback()
+        logger.exception("Failed to save generated playlist.")
+        raise
 
     return ok(
         "AI-generated playlist created successfully.",
@@ -203,6 +319,7 @@ def get_playlist(
     user: dict = Depends(current_user),
 ):
     playlist = _find_accessible(db, playlist_id, user)
+
     return ok(
         "Playlist retrieved successfully.",
         _serialize(playlist),
@@ -214,31 +331,38 @@ def create_playlist(
     db: Session = Depends(get_db),
     user: dict = Depends(current_user),
 ):
-    owner = db.query(User).filter(
-        User.id == user["id"]
-    ).first()
-
-    if owner is None:
-        raise ApiError(
-            401,
-            "UNAUTHORIZED",
-            "The authenticated user does not exist in the database.",
-        )
-
-    data = payload.model_dump()
-    _check_title_free(db, user["id"], data["title"])
-
-    playlist = Playlist(
-        id=f"pl_{uuid4().hex[:16]}",
-        **data,
-        ownerId=user["id"],
-    )
-
-    db.add(playlist)
+    _check_title_free(db, user["id"], payload.title)
 
     try:
+        book = _get_or_create_book(
+            db,
+            payload.bookTitle,
+            payload.bookAuthor,
+        )
+
+        playlist = Playlist(
+            id=f"pl_{uuid4().hex[:16]}",
+            title=payload.title,
+            book=book,
+            mood=payload.mood,
+            intensity=payload.intensity,
+            owner_id=user["id"],
+        )
+
+        db.add(playlist)
+        db.flush()
+
+        songs = [
+            song.model_dump()
+            for song in payload.songs
+        ]
+
+        _replace_playlist_songs(db, playlist, songs)
+
         db.commit()
-        db.refresh(playlist)
+
+        playlist = _find_accessible(db, playlist.id, user)
+
     except IntegrityError:
         db.rollback()
         raise ApiError(
@@ -260,21 +384,37 @@ def update_playlist(
     user: dict = Depends(current_user),
 ):
     playlist = _find_accessible(db, playlist_id, user)
-    data = payload.model_dump()
 
     _check_title_free(
         db,
-        playlist.ownerId,
-        data["title"],
+        playlist.owner_id,
+        payload.title,
         exclude_id=playlist_id,
     )
 
-    for field, value in data.items():
-        setattr(playlist, field, value)
-
     try:
+        book = _get_or_create_book(
+            db,
+            payload.bookTitle,
+            payload.bookAuthor,
+        )
+
+        playlist.title = payload.title
+        playlist.book = book
+        playlist.mood = payload.mood
+        playlist.intensity = payload.intensity
+
+        songs = [
+            song.model_dump()
+            for song in payload.songs
+        ]
+
+        _replace_playlist_songs(db, playlist, songs)
+
         db.commit()
-        db.refresh(playlist)
+
+        playlist = _find_accessible(db, playlist.id, user)
+
     except IntegrityError:
         db.rollback()
         raise ApiError(
