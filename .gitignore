@@ -1,8 +1,11 @@
 venv/
+.venv/
 __pycache__/
 .idea/
+.vscode/
 .env
 *.pyc
 .DS_Store
+*.sql
 node_modules/
 dist/

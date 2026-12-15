@@ -1,0 +1,27 @@
+
+[
+  {
+    "book_title": "The Midnight Library",
+    "book_author": "Matt Haig",
+    "mood": "dreamy",
+    "intensity": 70
+  },
+  {
+    "book_title": "The Great Gatsby",
+    "book_author": "F. Scott Fitzgerald",
+    "mood": "nostalgic",
+    "intensity": 45
+  },
+  {
+    "book_title": "1984",
+    "book_author": "George Orwell",
+    "mood": "tense",
+    "intensity": 90
+  },
+  {
+    "book_title": "Pride and Prejudice",
+    "book_author": "Jane Austen",
+    "mood": "romantic",
+    "intensity": 55
+  }
+]
