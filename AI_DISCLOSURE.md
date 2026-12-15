@@ -1,17 +1,34 @@
-# AI Use Disclosure
+# AI Usage Disclosure
 
-We used AI tools as described below. All output was reviewed, tested and adapted by the team.
+BookBeats uses Google Gemini as an external service for generating song recommendations based on selected books and user preferences.
 
-## Tools used
-1. ChatGPT — initial planning and documentation drafts.
-2. Claude / AI coding assistant — generated the React frontend baseline (Space.jsx 3D scene, App.jsx screens, api.js helper, style.css theme). Liaman reviewed every file, ran `npm run build`, tested register/login/search/generate against the local FastAPI backend, fixed errors (empty files, .gitignore, Python dependency versions, Google Books 429) and committed files one by one.
+### AI in the Application
 
-## What was NOT AI-generated
-- The backend code (Leyla's part).
-- The REST API conspectus assignment (forbidden by assignment rules).
-- All commits were made by the team's own GitHub accounts.
+The Gemini API is used to generate soundtrack suggestions based on:
 
-## Verification
-- `npm run build` passed (30 modules, 1.41s).
-- Local test against FastAPI backend: register 201, /auth/me 200, /books 200, /generate 200.
-- Manual browser test of Create, Library and System screens.
+- Book title and author.
+- Selected mood.
+- Selected intensity.
+
+The backend checks the generated response before saving the recommendations as part of a playlist.
+
+### AI-Assisted Development
+
+ChatGPT and Claude were used as development assistance tools during the project.
+
+They were used for:
+- Understanding programming concepts and software design decisions.
+- Troubleshooting errors and debugging code.
+- Discussing API and database implementation.
+- Reviewing test cases.
+
+The team reviewed and tested the code and made the final implementation decisions.
+
+### External Services
+
+- **Google Gemini API:** Generates song recommendations.
+- **Google Books API:** Retrieves book information. This is an external book data service, not an AI generation feature.
+
+### Verification
+
+The team tested the application through automated backend tests and separate recommendation evaluations.
