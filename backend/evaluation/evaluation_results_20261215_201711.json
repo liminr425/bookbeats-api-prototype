@@ -1,0 +1,214 @@
+{
+  "evaluation_date": "2026-12-15T16:25:01.947909+00:00",
+  "total_cases": 4,
+  "completed_cases": 3,
+  "structurally_valid_cases": 3,
+  "structural_validity_rate": 75.0,
+  "average_relevance_rating": 3.33,
+  "average_explanation_rating": 4.0,
+  "results": [
+    {
+      "book_title": "The Midnight Library",
+      "book_author": "Matt Haig",
+      "mood": "dreamy",
+      "intensity": 70,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "The Scientist",
+          "artist": "Coldplay",
+          "reason": "Captures Nora's yearning to go back in time and undo her regrets."
+        },
+        {
+          "title": "Fix You",
+          "artist": "Coldplay",
+          "reason": "Reflects the emotional healing and the process of piecing a broken life back together."
+        },
+        {
+          "title": "Clair de Lune",
+          "artist": "Claude Debussy",
+          "reason": "Provides a dreamy, timeless atmosphere that mirrors the infinite shelves of the Midnight Library."
+        },
+        {
+          "title": "Holocene",
+          "artist": "Bon Iver",
+          "reason": "Evokes a sense of existential wonder and the realization that all lives have profound worth."
+        },
+        {
+          "title": "Midnight City",
+          "artist": "M83",
+          "reason": "Brings a dreamy nocturnal energy that aligns with the liminal space between life and death."
+        },
+        {
+          "title": "Landslide",
+          "artist": "Fleetwood Mac",
+          "reason": "Addresses the fear of aging, changing, and the difficulty of navigating life paths."
+        },
+        {
+          "title": "Spiegel im Spiegel",
+          "artist": "Arvo Pärt",
+          "reason": "Creates an infinite, meditative stillness akin to wandering endlessly among books of alternate lives."
+        },
+        {
+          "title": "Wildflowers",
+          "artist": "Tom Petty",
+          "reason": "Celebrates the quiet beauty of belonging and finding one's true place in the world."
+        },
+        {
+          "title": "The Winner Takes It All",
+          "artist": "ABBA",
+          "reason": "Mirrors the sorrow of paths not taken and lost romantic opportunities."
+        },
+        {
+          "title": "Here Comes the Sun",
+          "artist": "The Beatles",
+          "reason": "Symbolizes Nora's ultimate breakthrough, hope, and the desire to live."
+        }
+      ],
+      "overall_explanation": "This soundtrack captures the dreamy, introspective, and existential journey of The Midnight Library. Moving from the melancholic longing of regret to the ambient stillness of the library and finally blooming into an appreciation for the present moment, the songs reflect Nora Seed's emotional transformation and her discovery that every life is worth living.",
+      "relevance_rating": 4,
+      "explanation_rating": 4
+    },
+    {
+      "book_title": "The Great Gatsby",
+      "book_author": "F. Scott Fitzgerald",
+      "mood": "nostalgic",
+      "intensity": 45,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Young and Beautiful",
+          "artist": "Lana Del Rey",
+          "reason": "Captures the tragic romance, obsession with youth, and Gatsby's desperate yearning for Daisy's enduring love."
+        },
+        {
+          "title": "Mr. Brightside",
+          "artist": "The Killers",
+          "reason": "Reflects the agonizing jealousy and haunting intrusive thoughts Gatsby experiences regarding Daisy and Tom."
+        },
+        {
+          "title": "Flashing Lights",
+          "artist": "Kanye West",
+          "reason": "Evokes the blinding, chaotic energy of Gatsby's extravagant parties and the superficiality of the Roaring Twenties."
+        },
+        {
+          "title": "Back to Black",
+          "artist": "Amy Winehouse",
+          "reason": "Mirrors the dark, inescapable grief and heartbreak of lost love that underpins the entire narrative."
+        },
+        {
+          "title": "The Night We Met",
+          "artist": "Lord Huron",
+          "reason": "Presents a hauntingly nostalgic plea to turn back time and recapture a past that has slipped away."
+        },
+        {
+          "title": "Video Games",
+          "artist": "Lana Del Rey",
+          "reason": "Symbolizes the melancholic twilight of the Jazz Age, highlighting devotion to someone who remains emotionally distant."
+        },
+        {
+          "title": "New York State of Mind",
+          "artist": "Billy Joel",
+          "reason": "Celebrates the electric, dizzying allure of New York City and Long Island as experienced by Nick Carraway."
+        },
+        {
+          "title": "Liability",
+          "artist": "Lorde",
+          "reason": "Reflects the quiet isolation felt by characters like Nick and Gatsby amidst the roaring crowds of high society."
+        },
+        {
+          "title": "Dead in the Water",
+          "artist": "CHVRCHES",
+          "reason": "Evokes the cold, tragic isolation of Gatsby's death and the fading embers of the American Dream."
+        },
+        {
+          "title": "Stardust",
+          "artist": "Nat King Cole",
+          "reason": "Provides a classic, bittersweet sense of remembrance for a love affair that now exists only in memory."
+        }
+      ],
+      "overall_explanation": "This soundtrack mirrors the melancholic nostalgia and moderate emotional intensity of The Great Gatsby. It juxtaposes the glittering, intoxicating excitement of the Jazz Age with the hollow, tragic longing that defines Jay Gatsby's pursuit of the past, ultimately tracing the arc from dazzling illusion to lonely disillusionment.",
+      "relevance_rating": 3,
+      "explanation_rating": 4
+    },
+    {
+      "book_title": "1984",
+      "book_author": "George Orwell",
+      "mood": "tense",
+      "intensity": 90,
+      "status": "failed",
+      "error": "Error code: 503 - {'error': {'message': 'gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.', 'code': 'service_unavailable'}}"
+    },
+    {
+      "book_title": "Pride and Prejudice",
+      "book_author": "Jane Austen",
+      "mood": "romantic",
+      "intensity": 55,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Wildest Dreams",
+          "artist": "Taylor Swift",
+          "reason": "Captures the sweeping, dramatic romantic tension between Elizabeth and Darcy."
+        },
+        {
+          "title": "A Thousand Years",
+          "artist": "Christina Perri",
+          "reason": "Reflects the enduring patience and growth of love over time, mirroring Darcy's devotion."
+        },
+        {
+          "title": "Cardigan",
+          "artist": "Taylor Swift",
+          "reason": "Evokes the quiet, intimate realization of being deeply cherished by someone special."
+        },
+        {
+          "title": "All Too Well",
+          "artist": "Taylor Swift",
+          "reason": "Mirrors the pain of misunderstandings and the lingering weight of past judgments."
+        },
+        {
+          "title": "Young and Beautiful",
+          "artist": "Lana Del Rey",
+          "reason": "Speaks to the timeless nature of love regardless of social standing or fortune."
+        },
+        {
+          "title": "Lover",
+          "artist": "Taylor Swift",
+          "reason": "Celebrates the joy of finally finding a safe haven in a lifelong partner."
+        },
+        {
+          "title": "The Night We Met",
+          "artist": "Lord Huron",
+          "reason": "Captures the pivotal moments of regret and longing that precede emotional reconciliation."
+        },
+        {
+          "title": "Sign of the Times",
+          "artist": "Harry Styles",
+          "reason": "Reflects the societal pressures and rigid class expectations of the Regency era."
+        },
+        {
+          "title": "Beyond",
+          "artist": "Leon Bridges",
+          "reason": "Expresses the gentle, overwhelming realization of falling for someone completely unexpected."
+        },
+        {
+          "title": "Fade Into You",
+          "artist": "Mazzy Star",
+          "reason": "Evokes the slow-burning intimacy and mutual vulnerability shared by the main couple."
+        }
+      ],
+      "overall_explanation": "This soundtrack mirrors the emotional progression of Pride and Prejudice, balancing the delicate Regency atmosphere with moderate, sweeping romantic tension. It transitions from initial misunderstanding and societal constraints to deep, enduring devotion.",
+      "relevance_rating": 3,
+      "explanation_rating": 4
+    }
+  ]
+}

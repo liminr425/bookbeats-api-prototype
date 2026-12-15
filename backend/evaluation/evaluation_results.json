@@ -1,0 +1,157 @@
+{
+  "evaluation_date": "2026-12-15T16:11:31.506347+00:00",
+  "total_cases": 4,
+  "completed_cases": 2,
+  "structurally_valid_cases": 2,
+  "structural_validity_rate": 50.0,
+  "average_relevance_rating": 4.0,
+  "average_explanation_rating": 3.5,
+  "results": [
+    {
+      "book_title": "The Midnight Library",
+      "book_author": "Matt Haig",
+      "mood": "dreamy",
+      "intensity": 70,
+      "status": "failed",
+      "error": "Error code: 503 - {'error': {'message': 'gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.', 'code': 'service_unavailable'}}"
+    },
+    {
+      "book_title": "The Great Gatsby",
+      "book_author": "F. Scott Fitzgerald",
+      "mood": "nostalgic",
+      "intensity": 45,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Young and Beautiful",
+          "artist": "Lana Del Rey",
+          "reason": "Captures the opulent, tragic romance and nostalgic longing central to Gatsby and Daisy's relationship."
+        },
+        {
+          "title": "Sleepwalk",
+          "artist": "Santo & Johnny",
+          "reason": "The dreamy, melancholic steel guitar evokes the hazy, distant memory of summer nights on Long Island."
+        },
+        {
+          "title": "The Way You Look Tonight",
+          "artist": "Frank Sinatra",
+          "reason": "Reflects the glittering jazz age romance and the fleeting perfection of high society parties."
+        },
+        {
+          "title": "Golden Brown",
+          "artist": "The Stranglers",
+          "reason": "Has a hypnotic, cyclical rhythm that mirrors the hypnotic draw of Gatsby's illusions and unattainable dreams."
+        },
+        {
+          "title": "As Time Goes By",
+          "artist": "Dooley Wilson",
+          "reason": "Speaks directly to the heavy sense of nostalgia and the futile attempt to repeat the past."
+        },
+        {
+          "title": "Fade Into You",
+          "artist": "Mazzy Star",
+          "reason": "Provides a quiet, yearning atmosphere that mirrors Nick Carraway's observant and distanced longing."
+        },
+        {
+          "title": "Blue Velvet",
+          "artist": "Bobby Vinton",
+          "reason": "Evokes the velvet-draped luxury and underlying sadness of the roaring twenties."
+        },
+        {
+          "title": "Careless Whisper",
+          "artist": "George Michael",
+          "reason": "Highlights the themes of deceit, whispered secrets, and the lingering guilt in complex relationships."
+        },
+        {
+          "title": "The Party",
+          "artist": "St. Vincent",
+          "reason": "Reflects the hollow, artificial nature of the lavish gatherings hosted at Gatsby's mansion."
+        },
+        {
+          "title": "Green Onions",
+          "artist": "Booker T. & the M.G.'s",
+          "reason": "A smoky, classic instrumental track that grounds the soundtrack in the stylish, effortless cool of the era."
+        }
+      ],
+      "overall_explanation": "This soundtrack mirrors The Great Gatsby by balancing glittering, jazz-infused elegance with a deep, haunting sense of nostalgia. With a moderate intensity, the songs capture the surface-level glamour of the roaring twenties while exposing the underlying melancholy, fading hopes, and tragic yearning that define Fitzgerald's masterpiece.",
+      "relevance_rating": 4,
+      "explanation_rating": 4
+    },
+    {
+      "book_title": "1984",
+      "book_author": "George Orwell",
+      "mood": "tense",
+      "intensity": 90,
+      "status": "failed",
+      "error": "Error code: 503 - {'error': {'message': 'gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.', 'code': 'service_unavailable'}}"
+    },
+    {
+      "book_title": "Pride and Prejudice",
+      "book_author": "Jane Austen",
+      "mood": "romantic",
+      "intensity": 55,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Wild Dances",
+          "artist": "Rupert Furness",
+          "reason": "Captures the lively and social atmosphere of the Meryton assembly balls where Elizabeth and Darcy first cross paths."
+        },
+        {
+          "title": "Lover, You Should've Come Over",
+          "artist": "Jeff Buckley",
+          "reason": "Reflects Darcy's early internal turmoil and longing regarding his growing attachment to Elizabeth despite social divides."
+        },
+        {
+          "title": "Dog Days Are Over",
+          "artist": "Florence + The Machine",
+          "reason": "Mirrors the shift in tone when Elizabeth's prejudices begin to break down and joy re-enters her perspective."
+        },
+        {
+          "title": "A Thousand Years",
+          "artist": "Christina Perri",
+          "reason": "Emphasizes the patience and enduring devotion required as both protagonists learn to understand and value one another."
+        },
+        {
+          "title": "Sparks",
+          "artist": "Coldplay",
+          "reason": "Evokes the quiet, tender realizations of love growing amidst misunderstandings and stubborn pride."
+        },
+        {
+          "title": "Cardigan",
+          "artist": "Taylor Swift",
+          "reason": "Symbolizes the comfort and warmth found in a love that ultimately heals past wounds and misjudgments."
+        },
+        {
+          "title": "Saturn",
+          "artist": "Sleeping At Last",
+          "reason": "Speaks to the grand, sweeping emotional landscapes and the realization of one's place in another person's universe."
+        },
+        {
+          "title": "All Too Well",
+          "artist": "Taylor Swift",
+          "reason": "Highlights the painful weight of lingering misunderstandings and the sting of unexpressed truths between the lovers."
+        },
+        {
+          "title": "Enchanted",
+          "artist": "Taylor Swift",
+          "reason": "Captures the sudden, captivating wonder of meeting someone who unexpectedly alters your entire outlook on life."
+        },
+        {
+          "title": "First Day of My Life",
+          "artist": "Bright Eyes",
+          "reason": "Represents the hopeful, fresh beginning Elizabeth and Darcy share as they step forward into marriage together."
+        }
+      ],
+      "overall_explanation": "This soundtrack traces the emotional journey of Pride and Prejudice, balancing moderate intensity with a deeply romantic atmosphere. It moves from the energetic social scenes of Regency England to the poignant introspection of personal growth, culminating in the triumphant harmony of mutual love and understanding.",
+      "relevance_rating": 4,
+      "explanation_rating": 3
+    }
+  ]
+}

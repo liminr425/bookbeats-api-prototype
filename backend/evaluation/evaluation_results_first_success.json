@@ -1,0 +1,76 @@
+{
+  "evaluation_date": "2026-12-15T16:00:17.291049+00:00",
+  "total_cases": 1,
+  "completed_cases": 1,
+  "structurally_valid_cases": 1,
+  "structural_validity_rate": 100.0,
+  "average_relevance_rating": 4.0,
+  "average_explanation_rating": 4.0,
+  "results": [
+    {
+      "book_title": "The Midnight Library",
+      "book_author": "Matt Haig",
+      "mood": "dreamy",
+      "intensity": 70,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "The Scientist",
+          "artist": "Coldplay",
+          "reason": "Captures the regret and the longing to go back to the beginning to fix past mistakes, echoing Nora's initial mindset."
+        },
+        {
+          "title": "Fix You",
+          "artist": "Coldplay",
+          "reason": "Reflects the emotional healing and the realization that guides can help piece a broken life back together."
+        },
+        {
+          "title": "Sparks",
+          "artist": "Coldplay",
+          "reason": "Has a dreamy, melancholic atmosphere that mirrors the quiet space between life and death in the library."
+        },
+        {
+          "title": "New Radicals",
+          "artist": "You Get What You Give",
+          "reason": "Represents the sudden burst of hope and realization that life is worth living despite its difficulties."
+        },
+        {
+          "title": "Fast Car",
+          "artist": "Tracy Chapman",
+          "reason": "Speaks to the universal human desire to escape current circumstances and imagine alternate, better futures."
+        },
+        {
+          "title": "Disintegration",
+          "artist": "The Cure",
+          "reason": "Evokes the heavy feeling of despair and the perception that everything is falling apart around you."
+        },
+        {
+          "title": "To Here Knows When",
+          "artist": "My Bloody Valentine",
+          "reason": "The heavily textured, dreamy shoegaze soundscapes parallel the surreal, floating sensation of navigating the multidimensional library."
+        },
+        {
+          "title": "Everybody Hurts",
+          "artist": "R.E.M.",
+          "reason": "A comforting reminder that despair is shared and that holding on through the darkest moments matters."
+        },
+        {
+          "title": "The Book of Love",
+          "artist": "The Magnetic Fields",
+          "reason": "Reflects the introspection and quiet wisdom gained through experiencing different versions of love and life."
+        },
+        {
+          "title": "A Sky Full of Stars",
+          "artist": "Coldplay",
+          "reason": "Symbolizes the infinite possibilities of the universe and the beauty of finding light within one's chosen life."
+        }
+      ],
+      "overall_explanation": "This soundtrack mirrors Nora Seed's journey through The Midnight Library by moving from deep regret and existential despair to a dreamy, atmospheric exploration of endless possibilities, ultimately culminating in a vibrant acceptance and love for her root life.",
+      "relevance_rating": 4,
+      "explanation_rating": 4
+    }
+  ]
+}
