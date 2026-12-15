@@ -1,11 +1,11 @@
 venv/
+.venv/
 __pycache__/
 .idea/
+.vscode/
 .env
 *.pyc
 .DS_Store
-.venv/
-
-# Local files
-.vscode/
 *.sql
+node_modules/
+dist/
