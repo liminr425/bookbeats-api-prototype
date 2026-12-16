@@ -31,6 +31,7 @@ class GeneratePlaylistInput(BaseModel):
     title: str = Field(min_length=3, max_length=100)
     bookTitle: str = Field(min_length=1, max_length=150)
     bookAuthor: Optional[str] = Field(default=None, min_length=1, max_length=100)
+    bookDescription: Optional[str] = Field(default=None, max_length=5000)
     mood: Mood
     intensity: int = Field(default=50, ge=0, le=100)
 

@@ -226,6 +226,7 @@ def generate_playlist(
             book_author=payload.bookAuthor or "Unknown",
             mood=payload.mood,
             intensity=payload.intensity,
+            book_description=payload.bookDescription,
         )
     except ValueError:
         logger.exception("Gemini returned an invalid soundtrack response.")

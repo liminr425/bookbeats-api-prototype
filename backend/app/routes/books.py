@@ -23,13 +23,6 @@ def search_books(
     q: str = Query(..., min_length=2, max_length=100),
     user: dict = Depends(current_user),
 ):
-    if not GOOGLE_BOOKS_API_KEY:
-        raise ApiError(
-            503,
-            "BOOK_SEARCH_NOT_CONFIGURED",
-            "Google Books API key is missing from the .env file.",
-        )
-
     try:
         response = httpx.get(
             "https://www.googleapis.com/books/v1/volumes",
@@ -37,7 +30,7 @@ def search_books(
                 "q": q,
                 "maxResults": 10,
                 "printType": "books",
-                "key": GOOGLE_BOOKS_API_KEY,
+                **({"key": GOOGLE_BOOKS_API_KEY} if GOOGLE_BOOKS_API_KEY else {}),
             },
             timeout=10.0,
         )

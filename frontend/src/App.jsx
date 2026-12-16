@@ -26,14 +26,13 @@ export default function App() {
   const [book, setBook] = useState(null);
   const [description, setDescription] = useState("");
   const [intensity, setIntensity] = useState(55);
+  const [selectedMood, setSelectedMood] = useState("dreamy");
   const [result, setResult] = useState(null);
-  const [title, setTitle] = useState("");
-  // Library and admin screens
+  // Library screen
   const [saved, setSaved] = useState([]);
   const [opened, setOpened] = useState(null);
-  const [metrics, setMetrics] = useState(null);
 
-  const mood = result?.mood ?? opened?.mood;
+  const mood = result?.mood ?? opened?.mood ?? selectedMood;
   const notify = (text) => { setNotice(text); setTimeout(() => setNotice(""), 4000); };
 
   // Run an API action with the busy flag and error message handled in one place
@@ -49,15 +48,15 @@ export default function App() {
 
   useEffect(() => {
     if (user && tab === "library") run(async () => setSaved(await call("/playlists?perPage=50", { token })));
-    if (user && tab === "admin") run(async () => setMetrics(await call("/admin/metrics", { token })));
   }, [tab, user]);
 
+  // Leyla's backend returns the token as data.access_token
   const authenticate = (e) => {
     e.preventDefault();
     run(async () => {
       const data = await call(`/auth/${mode}`, { method: "POST", body: { email, password } });
-      localStorage.setItem("bb_token", data.token);
-      setToken(data.token);
+      localStorage.setItem("bb_token", data.access_token);
+      setToken(data.access_token);
       setUser(data.user);
     });
   };
@@ -70,45 +69,49 @@ export default function App() {
   const searchBooks = (e) => {
     e.preventDefault();
     run(async () => {
-      const found = await call(`/books?q=${encodeURIComponent(query)}`);
-      setBooks(found);
-      if (!found.length) notify("No book found. Paste its description instead.");
+      const found = await call(`/books/search?q=${encodeURIComponent(query)}`);
+      const results = found.books || [];
+      setBooks(results);
+      if (!results.length) notify("No book found. Paste its description instead.");
     });
   };
 
   const generate = () => run(async () => {
-    const bookTitle = book?.title || query;
-    const data = await call("/generate", {
-      method: "POST", token,
-      body: { bookTitle, bookAuthor: book?.authors?.[0] || null, description: description || book?.description || "", intensity },
-    });
-    setResult(data);
-    setTitle(`${bookTitle} soundtrack`);
-    if (data.fallback) notify("The AI was unavailable, so a safe backup playlist was used.");
-  });
-
-  const removeSong = (i) => setResult({ ...result, songs: result.songs.filter((_, n) => n !== i) });
-
-  // Replace one song: generate again and take the first song that is not in the list yet
-  const replaceSong = (i) => run(async () => {
-    const fresh = await call("/generate", {
-      method: "POST", token,
-      body: { bookTitle: result.bookTitle, bookAuthor: result.bookAuthor, description: `${result.vibe}. Themes: ${(result.themes || []).join(", ")}`, intensity },
-    });
-    const have = result.songs.map((s) => s.title.toLowerCase());
-    const next = fresh.songs.find((s) => !have.includes(s.title.toLowerCase())) || fresh.songs[0];
-    setResult({ ...result, songs: result.songs.map((s, n) => (n === i ? next : s)) });
-  });
-
-  const save = () => run(async () => {
-    await call("/playlists", {
-      method: "POST", token,
+    const bookTitle = book?.title || query.trim();
+    const playlistTitle = `${bookTitle} soundtrack`;
+    const data = await call("/playlists/generate", {
+      method: "POST",
+      token,
       body: {
-        title, bookTitle: result.bookTitle, bookAuthor: result.bookAuthor, mood: result.mood, intensity, songs: result.songs,
-        analysis: { genre: result.genre, themes: result.themes, vibe: result.vibe, rationale: result.rationale, provider: result.provider, fallback: result.fallback },
-      },
+        title: playlistTitle,
+        bookTitle,
+        bookAuthor: book?.authors?.[0] || null,
+        bookDescription: description || book?.description || null,
+        mood: selectedMood,
+        intensity
+      }
     });
-    notify("Saved to your library.");
+    // The API creates and saves the playlist during generation.
+    setResult({ ...data, rationale: data.aiExplanation });
+    notify("Your soundtrack was generated and saved to your library.");
+  });
+
+  const removeSong = (i) => run(async () => {
+    const songs = result.songs.filter((_, n) => n !== i);
+    const updated = await call(`/playlists/${result.id}`, {
+      method: "PUT",
+      token,
+      body: {
+        title: result.title,
+        bookTitle: result.bookTitle,
+        bookAuthor: result.bookAuthor || null,
+        mood: result.mood,
+        intensity: result.intensity,
+        songs
+      }
+    });
+    setResult({ ...result, ...updated });
+    notify("Playlist updated.");
   });
 
   const remove = (id) => run(async () => {
@@ -117,22 +120,18 @@ export default function App() {
     setOpened(null);
   });
 
-  const testAlert = () => run(async () => {
-    const data = await call("/admin/test-alert", { method: "POST", token });
-    notify(data.sent ? "Telegram alert sent." : "Telegram is not configured yet.");
-  });
+
 
   const songRows = (songs, editable) => songs.map((s, i) => (
     <li key={i} className="song">
       <span className="num">{i + 1}</span>
       <span className="grow"><b>{s.title}</b><small>{s.artist}</small></span>
       <a href={spotify(s)} target="_blank" rel="noreferrer">Spotify</a>
-      {editable && <button aria-label={`Replace ${s.title}`} disabled={busy} onClick={() => replaceSong(i)}>↻</button>}
       {editable && result.songs.length > 1 && <button aria-label={`Remove ${s.title}`} onClick={() => removeSong(i)}>✕</button>}
     </li>
   ));
 
-    return (
+  return (
     <div className="app" style={{ "--mood": colorOf(mood) }}>
       <Space />
       <header className="nav">
@@ -140,7 +139,6 @@ export default function App() {
         <nav>
           <button className={tab === "create" ? "on" : ""} onClick={() => setTab("create")}>Create</button>
           {user && <button className={tab === "library" ? "on" : ""} onClick={() => setTab("library")}>Library</button>}
-          {user?.role === "admin" && <button className={tab === "admin" ? "on" : ""} onClick={() => setTab("admin")}>System</button>}
           {user && <button onClick={logout}>Log out</button>}
         </nav>
       </header>
@@ -181,10 +179,27 @@ export default function App() {
               <label className="field">Description (optional, or paste your own if the book was not found)
                 <textarea rows={3} value={description} onChange={(e) => setDescription(e.target.value)} />
               </label>
+              <label className="field">
+                Soundtrack mood
+
+                <select
+                  value={selectedMood}
+                  onChange={(e) => setSelectedMood(e.target.value)}>
+                  <option value="dark">Dark</option>
+                  <option value="tense">Tense</option>
+                  <option value="dreamy">Dreamy</option>
+                  <option value="nostalgic">Nostalgic</option>
+                  <option value="calm">Calm</option>
+                  <option value="uplifting">Uplifting</option>
+                  <option value="romantic">Romantic</option>
+                  <option value="mysterious">Mysterious</option>
+                  <option value="energetic">Energetic</option>
+               </select>
+             </label>
               <label className="field">Intensity: {intensity}
                 <input type="range" min="0" max="100" value={intensity} onChange={(e) => setIntensity(Number(e.target.value))} />
               </label>
-              <button className="btn wide" disabled={busy || (!book && !description.trim() && query.length < 2)} onClick={generate}>
+              <button className="btn wide" disabled={busy || (!book && query.trim().length < 2)} onClick={generate}>
                 {busy ? "Working…" : "Generate soundtrack"}
               </button>
             </section>
@@ -193,13 +208,10 @@ export default function App() {
           {result && (
             <section className="panel">
               <h2>{result.bookTitle}</h2>
-              <p className="muted">{result.mood} · {result.genre} · {(result.themes || []).join(", ")}</p>
-              <p>{result.rationale}</p>
+              <p className="muted">{result.mood} · intensity {result.intensity}/100</p>
+              <p>{result.aiExplanation || result.rationale}</p>
               <ul className="songs">{songRows(result.songs, true)}</ul>
-              <div className="row">
-                <input aria-label="Playlist name" minLength={3} value={title} onChange={(e) => setTitle(e.target.value)} />
-                <button className="btn" disabled={busy} onClick={save}>Save playlist</button>
-              </div>
+              <p className="muted">Saved to your library as “{result.title}”.</p>
             </section>
           )}
         </>)}
@@ -225,28 +237,7 @@ export default function App() {
           </section>
         )}
 
-        {tab === "admin" && (
-          <section className="page">
-            <h1>System health</h1>
-            {metrics && (<>
-              <div className="grid">
-                {[
-                  ["API response", `${metrics.system.avgResponseMs} ms`],
-                  ["Server errors (5 min)", metrics.system.serverErrors5m],
-                  ["Playlists saved (24 h)", metrics.business.playlistsSaved24h],
-                  ["AI response", `${metrics.ai.avgResponseMs} ms`],
-                  ["AI fallback rate", `${metrics.ai.fallbackRatePct}%`],
-                  ["Failed logins (5 min)", metrics.security.failedLogins5m],
-                ].map(([label, value]) => <div key={label} className="card"><small>{label}</small><b>{value}</b></div>)}
-              </div>
-              <div className="panel">
-                <h2>Alert thresholds</h2>
-                {metrics.thresholds.map((t) => <p key={t.metric}><b>{t.metric}: {t.value}</b><br /><small>{t.reason}</small></p>)}
-                <button className="btn" disabled={busy} onClick={testAlert}>Send test alert to Telegram</button>
-              </div>
-            </>)}
-          </section>
-        )}
+
       </main>
       {notice && <div className="toast" role="status">{notice}</div>}
     </div>

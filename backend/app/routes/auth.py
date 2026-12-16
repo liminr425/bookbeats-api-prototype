@@ -70,9 +70,17 @@ def register(
         db.rollback()
         raise
 
+    # Match the login response so the frontend can establish a session
+    # immediately after successful registration.
+    token = create_access_token(user)
+
     return ok(
         "Account created successfully.",
-        serialize_user(user),
+        {
+            "access_token": token,
+            "token_type": "bearer",
+            "user": serialize_user(user),
+        },
     )
 
 

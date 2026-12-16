@@ -5,6 +5,11 @@ from .routes import auth, playlists, greeting, books
 
 app = FastAPI(title="BookBeats API", version="v1")
 
+<<<<<<< HEAD
+from fastapi.middleware.cors import CORSMiddleware
+
+=======
+>>>>>>> f1daa90eae31c7b166df130300fd6fc98c69a6de
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[

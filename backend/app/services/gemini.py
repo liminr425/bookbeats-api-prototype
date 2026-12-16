@@ -57,6 +57,7 @@ def generate_soundtrack(
     book_author: str,
     mood: str,
     intensity: int,
+    book_description: str | None = None,
 ) -> SoundtrackResponse:
 
     if not GEMINI_API_KEY:
@@ -65,15 +66,16 @@ def generate_soundtrack(
     client = genai.Client(
     api_key=GEMINI_API_KEY,
     http_options=types.HttpOptions(
-        timeout=90000,
-        ),
-    )
+        timeout=180000,
+    ),
+)
 
     prompt = f"""
     Create a soundtrack inspired by this book:
 
     Book: {book_title}
     Author: {book_author}
+    Description / plot context: {book_description or "Not provided"}
     Mood: {mood}
     Intensity: {intensity}/100
 
@@ -92,14 +94,15 @@ def generate_soundtrack(
 
     try:
         response = client.interactions.create(
-            model=GEMINI_MODEL,
-            input=prompt,
-            response_format={
-                "type": "text",
-                "mime_type": "application/json",
-                "schema": SoundtrackResponse.model_json_schema(),
-            },
-        )
+    model=GEMINI_MODEL,
+    input=prompt,
+    response_format={
+        "type": "text",
+        "mime_type": "application/json",
+        "schema": SoundtrackResponse.model_json_schema(),
+    },
+    timeout=180,
+)
 
         if not response.output_text:
             raise ValueError("Gemini returned an empty response.")
