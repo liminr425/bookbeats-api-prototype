@@ -69,8 +69,10 @@ export default function App() {
   const searchBooks = (e) => {
     e.preventDefault();
     run(async () => {
-      const found = await call(`/books/search?q=${encodeURIComponent(query)}`);
-      const results = found.books || [];
+      const found = await call(`/books/search?q=${encodeURIComponent(query)}`, {
+  token,
+});
+  const results = found.books || [];
       setBooks(results);
       if (!results.length) notify("No book found. Paste its description instead.");
     });

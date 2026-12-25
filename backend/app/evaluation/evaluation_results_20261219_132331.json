@@ -1,0 +1,272 @@
+{
+  "evaluation_date": "2026-12-19T09:24:41.017591+00:00",
+  "total_cases": 4,
+  "completed_cases": 4,
+  "structurally_valid_cases": 4,
+  "structural_validity_rate": 100.0,
+  "service_availability_rate": 100.0,
+  "average_relevance_rating": 4.0,
+  "average_explanation_rating": 4.25,
+  "results": [
+    {
+      "book_title": "The Midnight Library",
+      "book_author": "Matt Haig",
+      "mood": "dreamy",
+      "intensity": 70,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "The Scientist",
+          "artist": "Coldplay",
+          "reason": "Captures the protagonist's deep longing to turn back time and figure out where things went wrong."
+        },
+        {
+          "title": "Wildflowers",
+          "artist": "Tom Petty",
+          "reason": "Reflects the core theme of finding peace and letting oneself grow freely without regret."
+        },
+        {
+          "title": "Sign of the Times",
+          "artist": "Harry Styles",
+          "reason": "Provides a dreamy, expansive backdrop for the feeling of standing on the edge of countless different lives."
+        },
+        {
+          "title": "Sparks",
+          "artist": "Coldplay",
+          "reason": "Evokes the quiet, melancholy nostalgia of lost loves and roads not taken."
+        },
+        {
+          "title": "Vienna",
+          "artist": "Billy Joel",
+          "reason": "Serves as a gentle reminder to slow down and embrace the life you currently have rather than rushing toward perfection."
+        },
+        {
+          "title": "Landslide",
+          "artist": "Fleetwood Mac",
+          "reason": "Mirrors the existential fear of aging, changing, and wondering if building a new life is worth the fall."
+        },
+        {
+          "title": "All I Want",
+          "artist": "Kodaline",
+          "reason": "Matches the heavy emotional weight of deep regret and the universal search for belonging."
+        },
+        {
+          "title": "Here Comes the Sun",
+          "artist": "The Beatles",
+          "reason": "Represents the sudden shift in perspective when hope breaks through the darkness of depression."
+        },
+        {
+          "title": "Holocene",
+          "artist": "Bon Iver",
+          "reason": "Captures the ethereal, dreamy atmosphere of navigating infinite parallel universes and vast possibilities."
+        },
+        {
+          "title": "Waiting Room",
+          "artist": "Phoebe Bridgers",
+          "reason": "Reflects the liminal space between existence and non-existence, echoing the quiet stillness of the Midnight Library."
+        }
+      ],
+      "overall_explanation": "This soundtrack mirrors Nora Seed's journey through the Midnight Library by blending dreamy, atmospheric soundscapes with poignant lyrics about regret, potential, and self-acceptance. The musical progression moves from melancholic introspection through overwhelming possibility, ultimately arriving at a place of grounded hope and appreciation for the singular life we are given.",
+      "relevance_rating": 5,
+      "explanation_rating": 5
+    },
+    {
+      "book_title": "The Great Gatsby",
+      "book_author": "F. Scott Fitzgerald",
+      "mood": "nostalgic",
+      "intensity": 45,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Young and Beautiful",
+          "artist": "Lana Del Rey",
+          "reason": "Captures the decadent yet melancholic glamour of the Jazz Age and Daisy Buchanan's allure."
+        },
+        {
+          "title": "The Way We Were",
+          "artist": "Barbra Streisand",
+          "reason": "Evokes the painful, bittersweet nostalgia of lost pasts and memories that Gatsby tries so desperately to recapture."
+        },
+        {
+          "title": "Do You Realize??",
+          "artist": "The Flaming Lips",
+          "reason": "Reflects the fleeting nature of life and the sobering realization that everyone you know will someday die, mirroring the book's underlying tragedy."
+        },
+        {
+          "title": "A Certain Romance",
+          "artist": "Arctic Monkeys",
+          "reason": "Paints a picture of youthful illusions colliding with harsh reality, much like Gatsby's idealized vision of his future."
+        },
+        {
+          "title": "Wild Is the Wind",
+          "artist": "David Bowie",
+          "reason": "Mirrors the obsessive, consuming nature of Gatsby's love for Daisy and the chaotic winds of fate."
+        },
+        {
+          "title": "Fade Into You",
+          "artist": "Mazzy Star",
+          "reason": "Provides a dreamy, hazy atmosphere that fits the humid, drunken summer nights of Long Island."
+        },
+        {
+          "title": "My Man",
+          "artist": "Billie Holiday",
+          "reason": "Speaks to devotion and heartache, channeling the quiet despair of characters trapped in unrequited or destructive affection."
+        },
+        {
+          "title": "As Time Goes By",
+          "artist": "Dooley Wilson",
+          "reason": "Brings forth the timeless theme of longing for yesterday and the persistent ache of romantic memory."
+        },
+        {
+          "title": "New York State of Mind",
+          "artist": "Billy Joel",
+          "reason": "Connects to the vibrant, overwhelming pulse of New York City where the characters seek escape, fortune, and ruin."
+        },
+        {
+          "title": "Everybody Hurts",
+          "artist": "R.E.M.",
+          "reason": "Echoes the silent loneliness and isolation hidden behind the glittering facades of the novel's grand parties."
+        }
+      ],
+      "overall_explanation": "This soundtrack reflects The Great Gatsby through a lens of moderate emotional intensity and heavy nostalgia. It balances the sparkling, deceptive surface of 1920s high society with the hollow, aching melancholy of dashed dreams, lost love, and the relentless passage of time.",
+      "relevance_rating": 3,
+      "explanation_rating": 4
+    },
+    {
+      "book_title": "1984",
+      "book_author": "George Orwell",
+      "mood": "tense",
+      "intensity": 90,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "The Big Bang",
+          "artist": "Rockwell",
+          "reason": "Captures the constant paranoia and surveillance state of Oceania."
+        },
+        {
+          "title": "Atmosphere",
+          "artist": "Joy Division",
+          "reason": "Reflects the bleak, colorless, and oppressive environment of London."
+        },
+        {
+          "title": "Subterranean Homesick Blues",
+          "artist": "Bob Dylan",
+          "reason": "Mirrors the frantic, underlying anxiety of living under constant threat of discovery."
+        },
+        {
+          "title": "The Great Gig in the Sky",
+          "artist": "Pink Floyd",
+          "reason": "Evokes the overwhelming existential dread and ultimate doom faced by Winston Smith."
+        },
+        {
+          "title": "State of Independence",
+          "artist": "Donna Summer",
+          "reason": "Ironic nod to the total lack of individual autonomy and freedom in the Party."
+        },
+        {
+          "title": "Heresy",
+          "artist": "Nine Inch Nails",
+          "reason": "Directly speaks to Thoughtcrime and the elimination of traditional beliefs."
+        },
+        {
+          "title": "Disorder",
+          "artist": "Joy Division",
+          "reason": "Highlights the mental fracturing and psychological torment inflicted by Room 101."
+        },
+        {
+          "title": "The Total Eclipse",
+          "artist": "Iron Maiden",
+          "reason": "Symbolizes the blotting out of truth and history by the Ministry of Truth."
+        },
+        {
+          "title": "Paranoid Android",
+          "artist": "Radiohead",
+          "reason": "Encapsulates the robotic conformity and despair of the citizenry."
+        },
+        {
+          "title": "The End",
+          "artist": "The Doors",
+          "reason": "Represents the tragic final defeat of the human spirit and love in Room 101."
+        }
+      ],
+      "overall_explanation": "This soundtrack reflects 1984 by mirroring its high-intensity tension, unrelenting paranoia, and bleak dystopian atmosphere. Through a mix of post-punk, industrial, and rock, the songs trace Winston Smith's journey from quiet rebellion to psychological destruction under the watchful eye of Big Brother.",
+      "relevance_rating": 4,
+      "explanation_rating": 3
+    },
+    {
+      "book_title": "Pride and Prejudice",
+      "book_author": "Jane Austen",
+      "mood": "romantic",
+      "intensity": 55,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Wildest Dreams",
+          "artist": "Taylor Swift",
+          "reason": "Captures the sweeping, dramatic romance and initial misunderstandings between Elizabeth and Darcy."
+        },
+        {
+          "title": "Enchanted",
+          "artist": "Taylor Swift",
+          "reason": "Reflects the magical realization of unexpected affection when Darcy and Elizabeth first truly see each other."
+        },
+        {
+          "title": "Lover",
+          "artist": "Taylor Swift",
+          "reason": "Symbolizes the warm, domestic, and secure romantic bliss found after all obstacles are overcome."
+        },
+        {
+          "title": "Sign of the Times",
+          "artist": "Harry Styles",
+          "reason": "Evokes the heavy societal pressures, class divisions, and propriety of Regency era England."
+        },
+        {
+          "title": "The Night We Met",
+          "artist": "Lord Huron",
+          "reason": "Reflects the emotional distance and painful pride that both protagonists must learn to overcome."
+        },
+        {
+          "title": "Cardigan",
+          "artist": "Taylor Swift",
+          "reason": "Speaks to feeling deeply understood and valued by someone despite past flaws and judgments."
+        },
+        {
+          "title": "Daylight",
+          "artist": "Taylor Swift",
+          "reason": "Represents the shift from bitter prejudice to the bright, clear clarity of true love."
+        },
+        {
+          "title": "Bloom",
+          "artist": "The Paper Kites",
+          "reason": "Evokes the gentle, pastoral charm of Longbourn and the blossoming of quiet affections."
+        },
+        {
+          "title": "Golden",
+          "artist": "Harry Styles",
+          "reason": "Captures the joyful, sunlit liberation of Pemberley and the happy resolution of the romance."
+        },
+        {
+          "title": "Video Games",
+          "artist": "Lana Del Rey",
+          "reason": "Mirrors the longing, devotion, and quiet rebellion against social expectations seen in Elizabeth."
+        }
+      ],
+      "overall_explanation": "This soundtrack mirrors the emotional journey of Pride and Prejudice, beginning with the heavy societal constraints and personal prejudices of the era, moving through tension, misunderstanding, and deep yearning, and culminating in the bright, joyful realization of true, enduring love and companionship.",
+      "relevance_rating": 4,
+      "explanation_rating": 5
+    }
+  ]
+}

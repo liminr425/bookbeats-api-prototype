@@ -1,0 +1,662 @@
+{
+  "evaluation_date": "2026-12-19T09:37:16.641538+00:00",
+  "total_cases": 10,
+  "completed_cases": 10,
+  "structurally_valid_cases": 10,
+  "structural_validity_rate": 100.0,
+  "service_availability_rate": 100.0,
+  "average_relevance_rating": 3.6,
+  "average_explanation_rating": 3.6,
+  "results": [
+    {
+      "book_title": "The Midnight Library",
+      "book_author": "Matt Haig",
+      "mood": "dreamy",
+      "intensity": 70,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "The Scientist",
+          "artist": "Coldplay",
+          "reason": "Captures the protagonist's desire to go back to the beginning and fix past regrets."
+        },
+        {
+          "title": "Clair de Lune",
+          "artist": "Claude Debussy",
+          "reason": "Provides a dreamy, timeless atmosphere that mirrors the infinite shelves of the library."
+        },
+        {
+          "title": "Wildwood",
+          "artist": "Fleet Foxes",
+          "reason": "Evokes a sense of wandering through alternate paths and wooded, mystical landscapes."
+        },
+        {
+          "title": "All I Want",
+          "artist": "Dawn Landes",
+          "reason": "Reflects the quiet yearning for a simpler, more fulfilling life."
+        },
+        {
+          "title": "Holocene",
+          "artist": "Bon Iver",
+          "reason": "A reflective track about perspective, realizing that and at once I knew I was not magnificent."
+        },
+        {
+          "title": "Saturn",
+          "artist": "Sleeping At Last",
+          "reason": "Explores the beauty of existence, cosmic scale, and finding peace with one's place in the universe."
+        },
+        {
+          "title": "The Night We Met",
+          "artist": "Lord Huron",
+          "reason": "Evokes nostalgia and the bittersweet ache of a life left behind."
+        },
+        {
+          "title": "Breathe (In the Air)",
+          "artist": "Pink Floyd",
+          "reason": "Encourages mindfulness and simply being present in the only life that truly matters."
+        },
+        {
+          "title": "Spiegel im Spiegel",
+          "artist": "Arvo Pärt",
+          "reason": "Minimalist and ethereal, capturing the quiet stillness between the infinite lives."
+        },
+        {
+          "title": "Here Comes the Sun",
+          "artist": "The Beatles",
+          "reason": "Symbolizes the ultimate realization that despite the darkness, life is worth living."
+        }
+      ],
+      "overall_explanation": "This soundtrack mirrors Nora Seed's journey through the Midnight Library by blending ethereal, dreamy compositions with introspective lyricism. It starts with regret and existential wandering, moves through the melancholic exploration of alternate lives, and ultimately arrives at a place of acceptance, warmth, and a renewed love for the root life.",
+      "relevance_rating": 4,
+      "explanation_rating": 3
+    },
+    {
+      "book_title": "The Great Gatsby",
+      "book_author": "F. Scott Fitzgerald",
+      "mood": "nostalgic",
+      "intensity": 45,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Young and Beautiful",
+          "artist": "Lana Del Rey",
+          "reason": "Captures the tragic romance and Gatsby's obsessive longing for Daisy's golden aesthetic."
+        },
+        {
+          "title": "Staralfur",
+          "artist": "Sigur Ros",
+          "reason": "Evokes a dreamy, nostalgic atmosphere reminiscent of long summer evenings on Long Island."
+        },
+        {
+          "title": "The House of the Rising Sun",
+          "artist": "The Animals",
+          "reason": "Reflects the underlying sense of moral decay and ruin beneath the glamour of the Jazz Age."
+        },
+        {
+          "title": "Wild Is the Wind",
+          "artist": "Nina Simone",
+          "reason": "Mirrors the turbulent, consuming passions that drive the main characters to their fates."
+        },
+        {
+          "title": "Do You Realize??",
+          "artist": "The Flaming Lips",
+          "reason": "Speaks to the fleeting nature of time and the illusion of trying to repeat the past."
+        },
+        {
+          "title": "Fade Into You",
+          "artist": "Mazzy Star",
+          "reason": "Captures the hazy, melancholic distance between Gatsby and the society he desperately wants to join."
+        },
+        {
+          "title": "As Time Goes By",
+          "artist": "Dooley Wilson",
+          "reason": "Highlights the bittersweet nostalgia and the haunting persistence of old memories."
+        },
+        {
+          "title": "No Surprises",
+          "artist": "Radiohead",
+          "reason": "Reflects the quiet desperation and trapped emotional states of characters like Myrtle and Wilson."
+        },
+        {
+          "title": "Atmosphere",
+          "artist": "Joy Division",
+          "reason": "Provides a desolate, ghostly backdrop for the solitary figures staring across the bay at the green light."
+        },
+        {
+          "title": "New York Minute",
+          "artist": "Don Henley",
+          "reason": "Presents a fittingly cinematic meditation on the rapid rise and tragic fall of ambition in the East."
+        }
+      ],
+      "overall_explanation": "This soundtrack mirrors the moderate emotional intensity and deep nostalgia of The Great Gatsby by blending dreamy, atmospheric tracks with melancholic reflections on time, illusion, and lost love, perfectly capturing the fading echoes of the Jazz Age.",
+      "relevance_rating": 3,
+      "explanation_rating": 4
+    },
+    {
+      "book_title": "1984",
+      "book_author": "George Orwell",
+      "mood": "tense",
+      "intensity": 90,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Welcome to the Machine",
+          "artist": "Pink Floyd",
+          "reason": "Captures the oppressive, mechanized society of Oceania and the feeling of entering a cold, bureaucratic nightmare."
+        },
+        {
+          "title": "21 Century Schizoid Man",
+          "artist": "King Crimson",
+          "reason": "Reflects the fractured psyche of Winston Smith and the violent, chaotic nature of constant state surveillance."
+        },
+        {
+          "title": "The Big Country",
+          "artist": "Talking Heads",
+          "reason": "Mirrors the false sense of vastness and controlled order found in the totalitarian landscape."
+        },
+        {
+          "title": "Atmosphere",
+          "artist": "Joy Division",
+          "reason": "Evokes the bleak, hopeless, and monochromatic daily life of the outer party members under Big Brother's watch."
+        },
+        {
+          "title": "Subterranean Homesick Alien",
+          "artist": "Radiohead",
+          "reason": "Speaks to Winston's secret desire for freedom and truth in a world where reality is completely fabricated."
+        },
+        {
+          "title": "1984",
+          "artist": "David Bowie",
+          "reason": "Directly references the thematic dread, psychological paranoia, and impending doom of the novel's setting."
+        },
+        {
+          "title": "Disorder",
+          "artist": "Joy Division",
+          "reason": "Represents the inner rebellion and mental strain of attempting to hold onto sanity in a system enforcing doublethink."
+        },
+        {
+          "title": "The Beautiful People",
+          "artist": "Marilyn Manson",
+          "reason": "Corresponds to the brutal conditioning, conformity, and worship of power demanded by the Party."
+        },
+        {
+          "title": "Warsaw",
+          "artist": "Joy Division",
+          "reason": "Conveys the militant, gray march of totalitarianism and the relentless weight of the Ministry of Truth."
+        },
+        {
+          "title": "How to Disappear Completely",
+          "artist": "Radiohead",
+          "reason": "Symbolizes the ultimate tragic fate of Winston Smith at the hands of Room 101, where individuality is completely erased."
+        }
+      ],
+      "overall_explanation": "This soundtrack mirrors the intense, claustrophobic, and paranoid atmosphere of George Orwell's 1984. Through a blend of dystopian art rock, industrial dread, and bleak post-punk, the tracklist follows Winston Smith's journey from quiet rebellion to psychological destruction under the watchful eye of Big Brother, maintaining a relentless 90 out of 100 intensity.",
+      "relevance_rating": 3,
+      "explanation_rating": 3
+    },
+    {
+      "book_title": "Pride and Prejudice",
+      "book_author": "Jane Austen",
+      "mood": "romantic",
+      "intensity": 55,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Wildest Dreams",
+          "artist": "Taylor Swift",
+          "reason": "Captures the initial sweeping romance and intense emotional longing between Elizabeth and Darcy."
+        },
+        {
+          "title": "Enchanted",
+          "artist": "Taylor Swift",
+          "reason": "Reflects the wonder and sudden realization of falling in love unexpectedly at a social gathering."
+        },
+        {
+          "title": "Cardigan",
+          "artist": "Taylor Swift",
+          "reason": "Evokes the quiet, enduring comfort of finding a true companion who values you."
+        },
+        {
+          "title": "Sign of the Times",
+          "artist": "Harry Styles",
+          "reason": "Matches the dramatic misunderstandings and the heavy societal pressures weighing on the characters."
+        },
+        {
+          "title": "Jealousy, Jealousy",
+          "artist": "Olivia Rodrigo",
+          "reason": "Mirrors the social rivalry, judgment, and class insecurities present in Regency-era society."
+        },
+        {
+          "title": "Vienna",
+          "artist": "Billy Joel",
+          "reason": "Encourages patience in personal growth, echoing Elizabeth and Darcy's journey toward maturity."
+        },
+        {
+          "title": "First Burn",
+          "artist": "The Original Broadway Cast of Hamilton",
+          "reason": "Portrays the fiery correspondence and intense emotional vulnerability of reading deeply revealing letters."
+        },
+        {
+          "title": "Lover",
+          "artist": "Taylor Swift",
+          "reason": "Celebrates a love built on mutual respect, witty banter, and deep devotion after overcoming obstacles."
+        },
+        {
+          "title": "Landslide",
+          "artist": "Fleetwood Mac",
+          "reason": "Reflects the fear of changing circumstances and the courage required to open one's heart to vulnerability."
+        },
+        {
+          "title": "The Night We Met",
+          "artist": "Lord Huron",
+          "reason": "Symbolizes the pivotal turning points where past judgments transform into profound, lasting affection."
+        }
+      ],
+      "overall_explanation": "This soundtrack captures the romantic and moderate intensity of Pride and Prejudice by balancing societal tension with deep emotional transformation. The progression moves from initial judgment and social pressure to enduring affection, mirroring Elizabeth Bennet and Mr. Darcy's journey from pride and prejudice to mutual understanding and love.",
+      "relevance_rating": 3,
+      "explanation_rating": 4
+    },
+    {
+      "book_title": "The Night Circus",
+      "book_author": "Erin Morgenstern",
+      "mood": "mysterious",
+      "intensity": 80,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Black Star",
+          "artist": "Radiohead",
+          "reason": "Captures the nocturnal, hauntingly surreal atmosphere of the circus arriving unannounced."
+        },
+        {
+          "title": "Clair de Lune",
+          "artist": "Claude Debussy",
+          "reason": "Evokes the delicate, dreamlike magic and Victorian elegance of the midnight venue."
+        },
+        {
+          "title": "Red Right Hand",
+          "artist": "Nick Cave & The Bad Seeds",
+          "reason": "Reflects the underlying sinister stakes, shadowy manipulation, and mysterious architects."
+        },
+        {
+          "title": "The Carnival of the Animals, R. 125: XIII. The Swan",
+          "artist": "Camille Saint-Saëns",
+          "reason": "Mirrors the graceful, breathtaking performances and illusionary beauty within the tents."
+        },
+        {
+          "title": "Bachelorette",
+          "artist": "Björk",
+          "reason": "Presents an eccentric, theatrical, and labyrinthine tone fitting the shifting puzzle rooms."
+        },
+        {
+          "title": "Nightswimming",
+          "artist": "R.E.M.",
+          "reason": "Captures the clandestine, lingering romances and profound secrets shared under the dark sky."
+        },
+        {
+          "title": "Angel",
+          "artist": "Massive Attack",
+          "reason": "Builds a slow-burning, ominous tension that mirrors the escalating pressure of the lifelong duel."
+        },
+        {
+          "title": "Time",
+          "artist": "Hans Zimmer",
+          "reason": "Symbolizes the relentless ticking clock of the competition and the timeless quality of the circus."
+        },
+        {
+          "title": "Glósóli",
+          "artist": "Sigur Rós",
+          "reason": "Brings an ethereal, soaring sense of wonder and profound enchantment unique to the magical world."
+        },
+        {
+          "title": "Into Dust",
+          "artist": "Mazzy Star",
+          "reason": "Wraps the soundtrack in a smoky, melancholic fog fitting the ephemeral nature of the circus."
+        }
+      ],
+      "overall_explanation": "This soundtrack mirrors the intoxicating blend of romance, mystery, and high-stakes magic in The Night Circus. Beginning with eerie nocturnal tones and delicate classical pieces, it transitions into heavy, suspenseful instrumentation that represents the dangerous game between Celia and Marco. Finally, it resolves into dreamlike and melancholic soundscapes, capturing the bittersweet, enduring enchantment of the circus and its creators.",
+      "relevance_rating": 4,
+      "explanation_rating": 4
+    },
+    {
+      "book_title": "The Silent Patient",
+      "book_author": "Alex Michaelides",
+      "mood": "dark",
+      "intensity": 85,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Hurt",
+          "artist": "Johnny Cash",
+          "reason": "Captures the heavy burden of guilt, regret, and unspoken trauma central to Alicia's silent state."
+        },
+        {
+          "title": "Where Is My Mind?",
+          "artist": "Pixies",
+          "reason": "Reflects the psychological unraveling and distorted reality experienced by both Alicia and Theo."
+        },
+        {
+          "title": "Bury a Friend",
+          "artist": "Billie Eilish",
+          "reason": "Matches the dark, clinical, and unsettling atmosphere of the Grove psychiatric unit."
+        },
+        {
+          "title": "Creep",
+          "artist": "Radiohead",
+          "reason": "Speaks to the themes of alienation, obsession, and feeling profoundly out of place in one's own life."
+        },
+        {
+          "title": "Mad World",
+          "artist": "Gary Jules",
+          "reason": "Mirrors the bleak, sorrowful realization that those closest to us harbor the darkest secrets."
+        },
+        {
+          "title": "The Killing Moon",
+          "artist": "Echo & the Bunnymen",
+          "reason": "Evokes a sense of inevitable fate and impending doom regarding the night of the murder."
+        },
+        {
+          "title": "Every Breath You Take",
+          "artist": "The Police",
+          "reason": "Emphasizes the chilling nature of surveillance, toxic attachment, and obsession."
+        },
+        {
+          "title": "Teardrop",
+          "artist": "Massive Attack",
+          "reason": "Provides a haunting, hypnotic backdrop that mirrors the slow descent into psychological suspense."
+        },
+        {
+          "title": "Glory Box",
+          "artist": "Portishead",
+          "reason": "Conveys a brooding desperation for truth, justice, and emotional liberation."
+        },
+        {
+          "title": "Karma Police",
+          "artist": "Radiohead",
+          "reason": "Alludes to the inescapable consequences of past actions and the inevitability of being caught."
+        }
+      ],
+      "overall_explanation": "This soundtrack mirrors the dark, psychological tension of The Silent Patient by blending haunting melodies with themes of obsession, guilt, and hidden trauma. The progression moves from clinical detachment and eerie atmosphere to a slow-burning realization of dark truths, perfectly matching the book's high-intensity investigation into Alicia's silence and Theo's hidden motives.",
+      "relevance_rating": 3,
+      "explanation_rating": 3
+    },
+    {
+      "book_title": "The Hunger Games",
+      "book_author": "Suzanne Collins",
+      "mood": "energetic",
+      "intensity": 95,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Uprising",
+          "artist": "Muse",
+          "reason": "Captures the revolutionary spirit and the underlying anger of the districts against the Capitol."
+        },
+        {
+          "title": "Run Boy Run",
+          "artist": "Woodkid",
+          "reason": "Evokes the frantic, high-stakes desperation of the initial moments in the arena when the games begin."
+        },
+        {
+          "title": "Survival",
+          "artist": "Muse",
+          "reason": "Reflects the brutal, unyielding determination required to stay alive in the Hunger Games."
+        },
+        {
+          "title": "Bulls on Parade",
+          "artist": "Rage Against the Machine",
+          "reason": "Mirrors the aggressive military might, oppression, and cruelty of the Capitol's peacekeepers."
+        },
+        {
+          "title": "Animal",
+          "artist": "Neon Trees",
+          "reason": "Highlights the transformation forced upon the tributes as they must hunt and fight like beasts to survive."
+        },
+        {
+          "title": "Survivor",
+          "artist": "Destiny's Child",
+          "reason": "Speaks directly to Katniss's relentless resilience and refusal to break under the Capitol's immense pressure."
+        },
+        {
+          "title": "Demons",
+          "artist": "Imagine Dragons",
+          "reason": "Represents the psychological toll and the inner darkness Katniss must confront while killing others to live."
+        },
+        {
+          "title": "Natural",
+          "artist": "Imagine Dragons",
+          "reason": "Symbolizes the harsh reality of the arena where only the most cutthroat and adaptable can make it out."
+        },
+        {
+          "title": "Headstrong",
+          "artist": "Trapt",
+          "reason": "Matches the defiant and rebellious attitude of Katniss challenging the gamemakers' rules at every turn."
+        },
+        {
+          "title": "The Resistance",
+          "artist": "Skillet",
+          "reason": "Foreshadows the spark of rebellion that Katniss accidentally ignites across all of Panem."
+        }
+      ],
+      "overall_explanation": "This soundtrack mirrors the high-octane energy and relentless tension of The Hunger Games, blending themes of rebellion, brutal survival, and fierce defiance against an oppressive regime.",
+      "relevance_rating": 3,
+      "explanation_rating": 3
+    },
+    {
+      "book_title": "The Book Thief",
+      "book_author": "Markus Zusak",
+      "mood": "nostalgic",
+      "intensity": 65,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Holocene",
+          "artist": "Bon Iver",
+          "reason": "Captures the quiet, reflective, and bittersweet nostalgia of Liesel's story in Nazi Germany."
+        },
+        {
+          "title": "The Night We Met",
+          "artist": "Lord Huron",
+          "reason": "Evokes the lingering grief and haunting presence of loss narrated by Death throughout the novel."
+        },
+        {
+          "title": "First Day of My Life",
+          "artist": "Bright Eyes",
+          "reason": "Reflects the unexpected warmth and finding a new home on Himmel Street."
+        },
+        {
+          "title": "Saturn",
+          "artist": "Sleeping At Last",
+          "reason": "Mirrors the cosmic perspective of Death and the fleeting, beautiful nature of human life."
+        },
+        {
+          "title": "Disintegration",
+          "artist": "The Cure",
+          "reason": "Symbolizes the crumbling world and the overwhelming sorrow of war surrounding the characters."
+        },
+        {
+          "title": "Wildflowers",
+          "artist": "Tom Petty",
+          "reason": "Dedicated to the enduring spirit of resilience, freedom, and the love of words."
+        },
+        {
+          "title": "Hoppípolla",
+          "artist": "Sigur Rós",
+          "reason": "Encapsulates the childlike wonder, joy of reading, and stolen moments of happiness amidst hardship."
+        },
+        {
+          "title": "Skinny Love",
+          "artist": "Birdy",
+          "reason": "Portrays the fragile, desperate bonds of survival and affection forged in the basement."
+        },
+        {
+          "title": "To Build a Home",
+          "artist": "The Cinematic Orchestra",
+          "reason": "Represents the heartbreaking destruction of physical homes and the sanctuary built by makeshift family."
+        },
+        {
+          "title": "The Scientist",
+          "artist": "Coldplay",
+          "reason": "A yearning to turn back time and undo the tragic losses suffered during the darkest days of the war."
+        }
+      ],
+      "overall_explanation": "This soundtrack weaves together melancholic folk, atmospheric indie, and poignant lyricism to mirror the nostalgic, bittersweet tone of The Book Thief. It balances the heavy themes of mortality and war with the tender, enduring power of love, words, and human connection, echoing the perspective of Death looking back at a beautiful and tragic life.",
+      "relevance_rating": 5,
+      "explanation_rating": 4
+    },
+    {
+      "book_title": "Me Before You",
+      "book_author": "Jojo Moyes",
+      "mood": "romantic",
+      "intensity": 60,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Photograph",
+          "artist": "Ed Sheeran",
+          "reason": "Captures the bittersweet nature of holding onto memories and photographs when a loved one is gone."
+        },
+        {
+          "title": "Thinking Out Loud",
+          "artist": "Ed Sheeran",
+          "reason": "Reflects the deep, enduring romance and desire to love someone through all phases of life."
+        },
+        {
+          "title": "A Drop in the Ocean",
+          "artist": "Ron Pope",
+          "reason": "Evokes the longing and emotional distance between two people deeply connected by fate."
+        },
+        {
+          "title": "Fix You",
+          "artist": "Coldplay",
+          "reason": "Mirrors Louisa's desperate wish to heal Will and restore his zest for life."
+        },
+        {
+          "title": "All of Me",
+          "artist": "John Legend",
+          "reason": "Celebrates total vulnerability and embracing someone's imperfections and unique flaws."
+        },
+        {
+          "title": "Say You Won't Let Go",
+          "artist": "James Arthur",
+          "reason": "Speaks to the promise of companionship and standing by someone through their darkest moments."
+        },
+        {
+          "title": "Chasing Cars",
+          "artist": "Snow Patrol",
+          "reason": "Brings a melancholic yet profoundly intimate atmosphere to the couple's quiet moments together."
+        },
+        {
+          "title": "Sparks",
+          "artist": "Coldplay",
+          "reason": "Highlights the gentle, unexpected ignition of love between two vastly different people."
+        },
+        {
+          "title": "The Scientist",
+          "artist": "Coldplay",
+          "reason": "Reflects the tragic regret and yearning to go back to the start before tragedy struck."
+        },
+        {
+          "title": "Skinny Love",
+          "artist": "Birdy",
+          "reason": "Portrays the delicate, fragile emotional balance of a relationship built under immense pressure."
+        }
+      ],
+      "overall_explanation": "This soundtrack captures the romantic yet bittersweet emotional arc of Me Before You. The moderate intensity of sixty out of one hundred balances tender, life-affirming acoustic melodies with poignant, reflective ballads, mirroring the transformative and heart-wrenching journey shared by Louisa and Will.",
+      "relevance_rating": 4,
+      "explanation_rating": 4
+    },
+    {
+      "book_title": "The Alchemist",
+      "book_author": "Paulo Coelho",
+      "mood": "uplifting",
+      "intensity": 75,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "On Top of the World",
+          "artist": "Imagine Dragons",
+          "reason": "Captures the initial optimism and adventurous spirit of setting out on a personal journey."
+        },
+        {
+          "title": "Long Live",
+          "artist": "Taylor Swift",
+          "reason": "Reflects the sense of triumph and unforgettable moments experienced while chasing a dream."
+        },
+        {
+          "title": "Here Comes the Sun",
+          "artist": "The Beatles",
+          "reason": "Evokes a feeling of renewal, hope, and overcoming the darkest moments of the desert trials."
+        },
+        {
+          "title": "Wildflowers",
+          "artist": "Tom Petty",
+          "reason": "Symbolizes the freedom to wander, grow, and belong wherever the universe guides you."
+        },
+        {
+          "title": "Good Life",
+          "artist": "OneRepublic",
+          "reason": "Celebrates the beauty of embracing one's destiny and appreciating the wonders of the world."
+        },
+        {
+          "title": "High Hopes",
+          "artist": "Panic! At The Disco",
+          "reason": "Embodies the unwavering determination required to achieve a Personal Legend against all odds."
+        },
+        {
+          "title": "I Lived",
+          "artist": "OneRepublic",
+          "reason": "Resonates deeply with the theme of living fully, taking risks, and embracing every lesson along the way."
+        },
+        {
+          "title": "Walking on Sunshine",
+          "artist": "Katrina and the Waves",
+          "reason": "Reflects the radiant joy of discovering love, clarity, and success at the journey's destination."
+        },
+        {
+          "title": "Brave",
+          "artist": "Sara Bareilles",
+          "reason": "Encourages stepping out into the unknown and speaking one's truth to the universe."
+        },
+        {
+          "title": "What a Wonderful World",
+          "artist": "Louis Armstrong",
+          "reason": "Summarizes the profound realization of interconnectedness and the magic hidden in everyday nature."
+        }
+      ],
+      "overall_explanation": "This uplifting soundtrack mirrors the transformative journey of The Alchemist, starting with the hopeful ambition of a young shepherd and progressing through trials, lessons of the heart, and ultimate self-discovery. Each song bridges the gap between wanderlust and spiritual awakening, capturing the vibrant optimism of trusting the universe and pursuing one's Personal Legend.",
+      "relevance_rating": 4,
+      "explanation_rating": 4
+    }
+  ]
+}

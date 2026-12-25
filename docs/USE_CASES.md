@@ -1,37 +1,103 @@
-# BookBeats use cases
+# BookBeats Use Cases
 
-## UC-01 — Generate a book soundtrack
-- **Primary actor:** Reader (authenticated user).
-- **Goal:** Turn a book into a 10–20-song soundtrack that reflects its atmosphere.
-- **Preconditions:** The reader is signed in and the API is available.
-- **Main flow:** (1) Open Create a mix. (2) Search for a title using Google Books. (3) Select a matching book. (4) If desired, edit/paste the book description. (5) Set the intensity slider. (6) Select Generate. (7) Review mood, genre, themes, rationale, and tracks.
-- **Alternative/error paths:** Google Books may return no match; the reader can paste a description manually. If Claude is unavailable or returns invalid JSON/mood/song count, the backend uses the safe fallback soundtrack and identifies the fallback in the response. If the user is logged out, generation is unavailable until sign-in.
-- **Postcondition/result:** A validated playlist of 10–20 tracks is displayed with Spotify links (and Spotify-matched track links/art when credentials are configured).
-- **Demo evidence:** Live book search, selection/manual description, intensity slider, generated mood and track list.
+## UC-01 — Generate a book-inspired soundtrack
+
+**Primary actor:** Authenticated reader.
+
+**Goal:** Generate song recommendations inspired by a selected book.
+
+**Preconditions:**
+- The reader is signed in.
+- The backend is available.
+
+**Main flow:**
+1. The reader opens the playlist-generation page.
+2. The reader searches for a book.
+3. The application retrieves matching book information from Google Books.
+4. The reader selects a book and chooses the available mood and intensity settings.
+5. The reader requests a soundtrack.
+6. The backend sends the generation request to Google Gemini.
+7. The backend validates the generated result and returns the recommendations.
+8. The reader reviews the playlist and its song details.
+
+**Alternative flows:**
+- If the book cannot be found, the reader can use the book details or description fields supported by the interface.
+- If the recommendation provider is unavailable or returns an invalid response, the backend may use its implemented fallback behavior.
+- If the reader is not authenticated, the reader must sign in before using protected functionality.
+
+**Result:** The reader receives a generated set of song recommendations with Spotify links where provided by the application.
 
 ## UC-02 — Save and revisit a playlist
-- **Primary actor:** Authenticated reader.
-- **Goal:** Persist a generated soundtrack and revisit it later.
-- **Preconditions:** The reader is authenticated and has generated a playlist.
-- **Main flow:** (1) Edit the playlist title if needed. (2) Select Save playlist. (3) Backend validates the payload and saves it in PostgreSQL with the authenticated owner ID. (4) Open Your library. (5) Select a saved playlist to reopen it.
-- **Alternative/error paths:** A duplicate title for the same user returns HTTP 409; the reader changes the title and retries. Invalid mood, intensity, or song data returns HTTP 400. A user requesting another user's playlist receives HTTP 404.
-- **Postcondition/result:** The playlist remains stored after an API restart and appears in that user's library.
-- **Demo evidence:** Save, open Your library, refresh page, and show the saved playlist.
 
-## UC-03 — Adjust playlist intensity
-- **Primary actor:** Authenticated reader.
-- **Goal:** Request a calmer or more intense soundtrack.
-- **Preconditions:** The reader is authenticated and has a book selected or a description entered.
-- **Main flow:** (1) Move intensity slider from 0 (quiet/reflective) to 100 (intense/electric). (2) Generate again. (3) Review the updated mood and songs. (4) Replace an individual song or remove unwanted tracks. (5) Optionally save the updated mix.
-- **Alternative/error paths:** An intensity outside 0–100 is rejected by server-side validation. Missing book title/description is rejected before generation. If the AI provider fails, fallback generation keeps the workflow usable.
-- **Postcondition/result:** The reader receives a soundtrack request reflecting the selected intensity.
-- **Demo evidence:** Generate at a lower intensity, change to a higher intensity, and generate again.
+**Primary actor:** Authenticated reader.
 
-## UC-04 — Monitor system health and receive an alert
-- **Primary actor:** Administrator.
-- **Goal:** Observe system, business, AI, and security health and receive Telegram alerts.
-- **Preconditions:** Administrator account was created through the bootstrap environment variables; Telegram bot token and chat ID are configured for delivery.
-- **Main flow:** (1) Sign in as admin. (2) Open Monitoring. (3) Review API response time, saved playlists, AI fallback rate, and thresholds. (4) Use Fire test alert to verify delivery to the Telegram team channel. (5) For a threshold breach, follow the runbook in README.
-- **Alternative/error paths:** A regular user receives HTTP 403 from admin endpoints. If Telegram credentials are missing or invalid, the endpoint reports that delivery was not configured/successful; configure the bot and retry. If an automatic threshold is breached, the notification is rate-limited by a 10-minute cooldown.
-- **Postcondition/result:** Admin sees operational metrics and can verify a real Telegram notification.
-- **Demo evidence:** Admin dashboard, threshold reasons, test-alert response, and received Telegram message.
+**Goal:** Save a generated playlist and access it later.
+
+**Preconditions:**
+- The reader is signed in.
+- A playlist has been generated.
+
+**Main flow:**
+1. The reader provides or confirms a playlist title.
+2. The reader selects the save action.
+3. The backend validates the playlist data.
+4. The backend saves the playlist and associates it with the authenticated user.
+5. The reader opens their saved playlists.
+6. The reader selects a playlist to view it again.
+
+**Alternative flows:**
+- If the title conflicts with another playlist owned by the same user, the backend returns a conflict response.
+- If the request contains invalid data, the backend returns a validation error.
+- A user cannot retrieve another user's private playlist.
+
+**Result:** The playlist is stored in the database and can be retrieved by its owner.
+
+## UC-03 — Adjust a playlist
+
+**Primary actor:** Authenticated reader.
+
+**Goal:** Change the mood or intensity of a generated soundtrack.
+
+**Preconditions:**
+- The reader is signed in.
+- The reader has selected a book or supplied the required book information.
+
+**Main flow:**
+1. The reader changes the available mood or intensity setting.
+2. The reader requests a new generation.
+3. The backend processes the updated input.
+4. The reader reviews the resulting recommendations.
+5. The reader saves the playlist if desired.
+
+**Alternative flows:**
+- Invalid values are rejected by backend validation.
+- Missing required book information prevents generation.
+- If the recommendation provider fails, the backend's implemented fallback behavior may be used.
+
+**Result:** The reader receives recommendations based on the updated input.
+
+## UC-04 — Monitor backend health and receive a Telegram alert
+
+**Primary actor:** Developer or team member responsible for monitoring.
+
+**Goal:** Observe backend request metrics and receive a notification when the server-error threshold is exceeded.
+
+**Preconditions:**
+- The FastAPI backend is running.
+- Prometheus is configured to scrape the backend's `/metrics` endpoint.
+- Telegram credentials are configured in the root `.env` file.
+
+**Main flow:**
+1. The team member opens the Prometheus interface.
+2. The team member checks that the BookBeats scrape target is `UP`.
+3. The team member queries the request, duration, or server-error metrics.
+4. The backend records HTTP 5xx responses.
+5. When more than five server errors occur within five minutes, the backend sends a Telegram alert.
+6. The team member checks the backend logs and investigates the affected endpoint.
+
+**Alternative flows:**
+- If the Prometheus target is down, check that the backend is running and that the scrape target is correct.
+- If Telegram delivery fails, check the environment variables, bot permissions, and backend logs.
+- Repeated alerts are limited by the configured cooldown.
+
+**Result:** The team can inspect application metrics and receive Telegram notifications about a server-error threshold breach.

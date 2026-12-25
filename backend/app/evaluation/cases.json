@@ -1,0 +1,63 @@
+
+[
+  {
+    "book_title": "The Midnight Library",
+    "book_author": "Matt Haig",
+    "mood": "dreamy",
+    "intensity": 70
+  },
+  {
+    "book_title": "The Great Gatsby",
+    "book_author": "F. Scott Fitzgerald",
+    "mood": "nostalgic",
+    "intensity": 45
+  },
+  {
+    "book_title": "1984",
+    "book_author": "George Orwell",
+    "mood": "tense",
+    "intensity": 90
+  },
+  {
+    "book_title": "Pride and Prejudice",
+    "book_author": "Jane Austen",
+    "mood": "romantic",
+    "intensity": 55
+  },
+  {
+    "book_title": "The Night Circus",
+    "book_author": "Erin Morgenstern",
+    "mood": "mysterious",
+    "intensity": 80
+  },
+  {
+    "book_title": "The Silent Patient",
+    "book_author": "Alex Michaelides",
+    "mood": "dark",
+    "intensity": 85
+  },
+  {
+    "book_title": "The Hunger Games",
+    "book_author": "Suzanne Collins",
+    "mood": "energetic",
+    "intensity": 95
+  },
+  {
+    "book_title": "The Book Thief",
+    "book_author": "Markus Zusak",
+    "mood": "nostalgic",
+    "intensity": 65
+  },
+  {
+    "book_title": "Me Before You",
+    "book_author": "Jojo Moyes",
+    "mood": "romantic",
+    "intensity": 60
+  },
+  {
+    "book_title": "The Alchemist",
+    "book_author": "Paulo Coelho",
+    "mood": "uplifting",
+    "intensity": 75
+  }
+]

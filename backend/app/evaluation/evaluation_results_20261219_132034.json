@@ -1,0 +1,272 @@
+{
+  "evaluation_date": "2026-12-19T09:22:25.058608+00:00",
+  "total_cases": 4,
+  "completed_cases": 4,
+  "structurally_valid_cases": 4,
+  "structural_validity_rate": 100.0,
+  "service_availability_rate": 100.0,
+  "average_relevance_rating": 3.5,
+  "average_explanation_rating": 3.75,
+  "results": [
+    {
+      "book_title": "The Midnight Library",
+      "book_author": "Matt Haig",
+      "mood": "dreamy",
+      "intensity": 70,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "The Scientist",
+          "artist": "Coldplay",
+          "reason": "Captures the deep regret of past choices and the longing to go back to the beginning to fix things."
+        },
+        {
+          "title": "Cardigan",
+          "artist": "Taylor Swift",
+          "reason": "Reflects the feeling of looking back at alternate paths and realizing every experience shaped who you are."
+        },
+        {
+          "title": "All I Want",
+          "artist": "Kodaline",
+          "reason": "Speaks to the profound vulnerability of feeling lost and searching for a sense of belonging in the universe."
+        },
+        {
+          "title": "Fix You",
+          "artist": "Coldplay",
+          "reason": "Mirrors Nora's emotional arc from absolute despair to finding a glimmer of hope and purpose."
+        },
+        {
+          "title": "Sparks",
+          "artist": "Coldplay",
+          "reason": "Offers a gentle, atmospheric soundscape that feels like wandering through endless quiet library corridors."
+        },
+        {
+          "title": "Everlong",
+          "artist": "Foo Fighters",
+          "reason": "Acoustic and dreamy, representing the desire to freeze time in the moments that matter most."
+        },
+        {
+          "title": "Fast Car",
+          "artist": "Tracy Chapman",
+          "reason": "Embodies the universal human yearning to escape current circumstances and start a completely new life."
+        },
+        {
+          "title": "Here Comes the Sun",
+          "artist": "The Beatles",
+          "reason": "Symbolizes the sudden shift in perspective when Nora finally realizes that life is worth living."
+        },
+        {
+          "title": "The Night We Met",
+          "artist": "Lord Huron",
+          "reason": "Evokes a nostalgic, ghostly atmosphere fitting for exploring lives left unlived."
+        },
+        {
+          "title": "Waiting Room",
+          "artist": "Phoebe Bridgers",
+          "reason": "Captures the liminal, in-between feeling of existing in a place between life and death."
+        }
+      ],
+      "overall_explanation": "This soundtrack mirrors the dreamy yet emotionally resonant atmosphere of The Midnight Library, guiding the listener from profound regret and existential wandering to a bittersweet acceptance and ultimate appreciation for the gift of life.",
+      "relevance_rating": 4,
+      "explanation_rating": 3
+    },
+    {
+      "book_title": "The Great Gatsby",
+      "book_author": "F. Scott Fitzgerald",
+      "mood": "nostalgic",
+      "intensity": 45,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Young and Beautiful",
+          "artist": "Lana Del Rey",
+          "reason": "Captures the tragic romance and Gatsby's idealized view of Daisy."
+        },
+        {
+          "title": "Mr. Brightside",
+          "artist": "The Killers",
+          "reason": "Reflects the obsessive jealousy and agonizing heartbreak over a lost love."
+        },
+        {
+          "title": "Wild Is the Wind",
+          "artist": "Nina Simone",
+          "reason": "Evokes the longing and desperate romance of the Roaring Twenties."
+        },
+        {
+          "title": "Safe and Sound",
+          "artist": "Capital Cities",
+          "reason": "Mirrors the deceptive upbeat rhythm of lavish, hollow parties."
+        },
+        {
+          "title": "The Way We Were",
+          "artist": "Barbra Streisand",
+          "reason": "Embodies the persistent, melancholic ache of nostalgic yearning."
+        },
+        {
+          "title": "New Gold Dream",
+          "artist": "Simple Minds",
+          "reason": "Channeling the relentless pursuit of the American Dream."
+        },
+        {
+          "title": "Fade Into You",
+          "artist": "Mazzy Star",
+          "reason": "Evokes late nights gazing across the bay toward a distant green light."
+        },
+        {
+          "title": "Back to Black",
+          "artist": "Amy Winehouse",
+          "reason": "Represents the dark, tragic undercurrent beneath the glittering social scene."
+        },
+        {
+          "title": "Vienna",
+          "artist": "Ultravox",
+          "reason": "Captures the slowing down of time and the inevitable fading of grandiose illusions."
+        },
+        {
+          "title": "Hurt",
+          "artist": "Johnny Cash",
+          "reason": "Reflects the desolate aftermath of the dream collapsing into ruin."
+        }
+      ],
+      "overall_explanation": "This soundtrack blends the glittering, deceptive energy of Jazz Age opulence with a deeply reflective, melancholic nostalgia, tracing the trajectory from obsessive hope to tragic disillusionment.",
+      "relevance_rating": 2,
+      "explanation_rating": 4
+    },
+    {
+      "book_title": "1984",
+      "book_author": "George Orwell",
+      "mood": "tense",
+      "intensity": 90,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Idioteque",
+          "artist": "Radiohead",
+          "reason": "Captures the frantic, paranoid atmosphere of constant surveillance and psychological dread."
+        },
+        {
+          "title": "The Big Come Down",
+          "artist": "Nine Inch Nails",
+          "reason": "Reflects the crushing weight of totalitarian control and the destruction of the individual."
+        },
+        {
+          "title": "The Hand That Feeds",
+          "artist": "Nine Inch Nails",
+          "reason": "Mirrors the oppressive regime demanding blind obedience and unquestioned loyalty from citizens."
+        },
+        {
+          "title": "Subterranean Homesick Alien",
+          "artist": "Radiohead",
+          "reason": "Evokes the alienation and forced conformity felt by Winston Smith in a society lacking truth."
+        },
+        {
+          "title": "Disintegration",
+          "artist": "The Cure",
+          "reason": "Symbolizes the gradual breaking down of Winston's mind and spirit during torture in Room 101."
+        },
+        {
+          "title": "The Final Cut",
+          "artist": "Pink Floyd",
+          "reason": "Evokes the bleakness of a broken world where genuine human emotion and connection are forbidden."
+        },
+        {
+          "title": "Watching You Without Me",
+          "artist": "Kate Bush",
+          "reason": "Directly parallels the omnipresent eyes and ears of Big Brother watching every single movement."
+        },
+        {
+          "title": "New Rose",
+          "artist": "The Damned",
+          "reason": "Represents the dangerous, fleeting rebellion and secret love affair between Winston and Julia."
+        },
+        {
+          "title": "The Ministry of Defence",
+          "artist": "Public Image Ltd",
+          "reason": "Embodies the cold, calculated propaganda machine of the Party and its endless state of warfare."
+        },
+        {
+          "title": "Hurt",
+          "artist": "Johnny Cash",
+          "reason": "Captures the ultimate tragic defeat of the human spirit and the final acceptance of Big Brother."
+        }
+      ],
+      "overall_explanation": "This soundtrack reflects 1984 by maintaining an intensely tense, paranoid, and oppressive atmosphere throughout. Moving from secret rebellion to overwhelming psychological destruction, the industrial beats, bleak lyrics, and haunting melodies mirror Winston Smith's harrowing journey against the relentless tyranny of the Party.",
+      "relevance_rating": 4,
+      "explanation_rating": 3
+    },
+    {
+      "book_title": "Pride and Prejudice",
+      "book_author": "Jane Austen",
+      "mood": "romantic",
+      "intensity": 55,
+      "status": "completed",
+      "structural_validity": true,
+      "song_count": 10,
+      "unique_song_count": 10,
+      "songs": [
+        {
+          "title": "Wildest Dreams",
+          "artist": "Taylor Swift",
+          "reason": "Captures the sweeping, dramatic romance and the initial yearning between Elizabeth and Darcy."
+        },
+        {
+          "title": "Adore You",
+          "artist": "Harry Styles",
+          "reason": "Reflects the subtle yet intense devotion that grows beneath the surface of polite society."
+        },
+        {
+          "title": "Cardigan",
+          "artist": "Taylor Swift",
+          "reason": "Evokes the quiet moments of realization and the comforting warmth of true affection."
+        },
+        {
+          "title": "Sign of the Times",
+          "artist": "Harry Styles",
+          "reason": "Mirrors the emotional trials, societal pressures, and obstacles the characters must overcome."
+        },
+        {
+          "title": "Enchanted",
+          "artist": "Taylor Swift",
+          "reason": "Symbolizes the magical and unexpected realization of falling in love against all odds."
+        },
+        {
+          "title": "Golden",
+          "artist": "Harry Styles",
+          "reason": "Brings a bright, joyful energy fitting for the resolution and happy ending at Pemberley."
+        },
+        {
+          "title": "Mirrorball",
+          "artist": "Taylor Swift",
+          "reason": "Speaks to the careful performances and social dances that dictate 19th-century courtship."
+        },
+        {
+          "title": "Falling",
+          "artist": "Harry Styles",
+          "reason": "Represents the vulnerability and agony of unrequited or misunderstood feelings."
+        },
+        {
+          "title": "Lover",
+          "artist": "Taylor Swift",
+          "reason": "A classic romantic anthem celebrating a deep, committed partnership built on mutual respect."
+        },
+        {
+          "title": "Watermelon Sugar",
+          "artist": "Harry Styles",
+          "reason": "Provides a lighthearted, sunlit contrast mimicking the pleasant summer atmosphere of the English countryside."
+        }
+      ],
+      "overall_explanation": "This soundtrack mirrors the romantic progression of Pride and Prejudice through a moderate emotional intensity of 55 out of 100. It balances the restrained, elegant atmosphere of Regency-era society with modern pop sensibilities, capturing the skepticism, wit, and ultimate triumph of love over social prejudice.",
+      "relevance_rating": 4,
+      "explanation_rating": 5
+    }
+  ]
+}
